@@ -9,7 +9,9 @@ services:
       - "7067:5000"
     volumes:
       - .:/app
-  
+    networks:
+      - custom-network
+
   chroma:
     build:
       context: .
@@ -17,3 +19,9 @@ services:
     command: ["chroma", "run", "--path", "db"]
     volumes:
       - .:/app
+    networks:
+      - custom-network
+
+networks:
+  custom-network:
+    driver: bridge
