@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  assessment:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+  
+  chroma:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["chroma", "run", "--path", "db"]
+    volumes:
+      - .:/app

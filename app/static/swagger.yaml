@@ -1,0 +1,171 @@
+swagger: "2.0"
+info:
+  description: "This is a server for a Flask application."
+  version: "1.0.0"
+  title: "Swagger Flask"
+
+host: "localhost:3000"
+schemes:
+  - "http"
+
+paths:
+  /upload_files:
+    post:
+      summary: "Upload files"
+      description: "Upload one or more images in PNG, JPG, or JPEG format, or PDF files. Ensure parameters are in string format to receive a response."
+      parameters:
+        - name: "grade"
+          in: "formData"
+          required: true
+          type: "string"
+        - name: "subject"
+          in: "formData"
+          required: true
+          type: "string"
+        - name: "chapter"
+          in: "formData"
+          required: true
+          type: "string"
+        - name: "school"
+          in: "formData"
+          required: true
+          type: "string"
+        - name: "syllabus"
+          in: "formData"
+          required: true
+          type: "string"
+        - name: "file"
+          in: "formData"
+          required: true
+          type: "file"
+      responses:
+        200:
+          description: "Successful operation"
+        400:
+          description: "Bad request"
+        500:
+          description: "Internal server error"
+
+  /retrieve_by_parent_id:
+    get:
+      summary: "Retrieve data by parent ID"
+      description: "Fetch data using the parent ID. Start by calling the `upload_files` API to save data in the vector database based on `parent_id` values, such as 1, 2, or 3. Then, use `retrieve_by_parent_id` to access the stored data."
+      parameters:
+        - name: "parent_id"
+          in: "query"
+          required: true
+          type: "string"
+      responses:
+        200:
+          description: "Successful operation"
+        404:
+          description: "Data not found"
+        500:
+          description: "Internal server error"
+
+  /generate-assessment:
+    post:
+      summary: "Create Assessment"
+      description: "Once the `upload_file` API is called and data is saved in the database, proceed by calling the `generate_assessment` API with all required inputs. Ensure that each input is in the correct format and data type to successfully create a new assessment based on user specifications."
+      parameters:
+        - name: user_inputs
+          in: body
+          required: true
+          schema:
+            type: object
+            properties:
+              assessment_type:
+                type: string
+              extracted_text:
+                type: array
+                items:
+                  type: string
+              structure:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type:
+                      type: array
+                      items:
+                        type: string
+                    number_of_question:
+                      type: array
+                      items:
+                        type: integer
+              difficulty:
+                type: string
+              marks_allocation:
+                type: object
+                properties:
+                  multiple_choice_questions:
+                    type: integer
+                  short_question_answer:
+                    type: integer
+                  fill_in_the_blanks:
+                    type: integer
+                  match_the_column:
+                    type: integer
+              grade:
+                type: string
+              subject:
+                type: string
+              chapter:
+                type: string
+              school:
+                type: string
+              sections:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: array
+                      items:
+                        type: string
+                    type:
+                      type: array
+                      items:
+                        type: string
+              time_limit:
+                type: string
+              user_message:
+                type: string
+      responses:
+        200:
+          description: "Assessment generated successfully"
+        500:
+          description: "Internal server error"
+
+  /get_all_parent_ids_metadata:
+    get:
+      summary: "Retrieve all parent IDs and their metadata"
+      description: "Retrieve a list of all unique parent IDs and one metadata entry each"
+      responses:
+        200:
+          description: "Parent IDs and their metadata have been retrieved successfully"
+          schema:
+            type: object
+            properties:
+              parent_ids_metadata:
+                type: object
+                additionalProperties:
+                  type: object
+                  properties:
+                    parent_id:
+                      type: string
+                    metadata:
+                      type: object
+                      properties:
+                        chapter:
+                          type: string
+                        grade:
+                          type: string
+                        school:
+                          type: string
+                        subject:
+                          type: string
+                        syllabus:
+                          type: string
+        500:
+          description: "Internal server error"
