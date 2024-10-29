@@ -5,4 +5,3 @@ __pycache__
 app/__pycache__
 assessment_prompt.docx
 chroma_databse.py
-db/
