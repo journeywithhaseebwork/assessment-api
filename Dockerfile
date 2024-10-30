@@ -1,4 +1,4 @@
-FROM python:3.9-slim
+FROM python:latest
 
 RUN apt-get update && apt-get install -y \
     tesseract-ocr \
@@ -12,10 +12,10 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-RUN python -m nltk.downloader punkt punkt_tab
+RUN python -m nltk.downloader punkt punkt_tab   
 
 COPY . .
 
 EXPOSE 5000
 
-CMD ["sh", "-c", "run.py & chroma run --path db"]
+CMD ["python", "run.py"]
