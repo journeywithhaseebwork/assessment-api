@@ -10,7 +10,7 @@ services:
     volumes:
       - .:/app
     networks:
-      - custom-network
+      - assessment-master-network
 
   chroma:
     build:
@@ -23,5 +23,5 @@ services:
       - assessment-master-network
 
 networks:
-  custom-network:
+  assessment-master-network:
     driver: bridge
