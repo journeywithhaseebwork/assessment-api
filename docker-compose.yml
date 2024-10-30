@@ -20,7 +20,7 @@ services:
     volumes:
       - .:/app
     networks:
-      - custom-network
+      - assessment-master-network
 
 networks:
   custom-network:
