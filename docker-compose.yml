@@ -21,7 +21,7 @@ services:
     image: chromadb/chroma:latest  
     container_name: chroma-db  
     ports:
-      - "8000:8000"  
+      - "8000:8088"
     environment:
       CHROMA_DB_DIR: /app/db
     volumes:
