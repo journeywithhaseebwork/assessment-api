@@ -169,3 +169,52 @@ paths:
                           type: string
         500:
           description: "Internal server error"
+
+  /get-data:
+    get:
+      summary: Retrieve class, subjects, and question types
+      description: Returns data for classes, subjects, and question types.
+      responses:
+        '200':
+          description: A JSON object containing the class data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  class:
+                    type: array
+                    items:
+                      type: integer
+                    description: List of class numbers from 1 to 10
+                  subjects:
+                    type: array
+                    items:
+                      type: string
+                    description: List of subjects
+                  question_type:
+                    type: array
+                    items:
+                      type: string
+                    description: List of question types
+
+components:
+  schemas:
+    DataResponse:
+      type: object
+      properties:
+        class:
+          type: array
+          items:
+            type: integer
+          description: List of class numbers from 1 to 10
+        subjects:
+          type: array
+          items:
+            type: string
+          description: List of subjects
+        question_type:
+          type: array
+          items:
+            type: string
+          description: List of question types
