@@ -5,6 +5,7 @@ from sentence_transformers import SentenceTransformer
 from flask_swagger_ui import get_swaggerui_blueprint
 from werkzeug.utils import secure_filename
 import json
+import os
 
 main = Blueprint('main', __name__)
 
@@ -14,7 +15,7 @@ swaggerui_blueprint = get_swaggerui_blueprint(
     SWAGGER_URL,
     API_URL,
     config={
-        'app_name': "Swagger Flask Example"
+        'app_name': "Assessment-Master"
     }
 )
 main.register_blueprint(swaggerui_blueprint, url_prefix=SWAGGER_URL)
@@ -114,7 +115,7 @@ def retrieve_data():
     syllabus = request.args.get('syllabus')
 
     try:
-        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        db_manager = ChromaDBManager(persist_directory="/app/db")
         collection = db_manager.get_or_create_collection(name="assessment")
         where_clause = {"chapter": {"$eq": chapter}}
 
@@ -236,3 +237,13 @@ def get_data():
         return jsonify({"error": "Error reading data"}), 500
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+    
+data = {
+    "class": list(range(1, 11)),
+    "subjects": ["Math", "English", "Social Studies", "Physics", "Chemistry", "Biology"],
+    "question_type": ["Multiple Choice Question", "Fill in the Blanks", "True/False", "Match The Column"]
+}
+
+@main.route('/get-data', methods=['GET'])
+def get_array_data():
+    return jsonify(data)

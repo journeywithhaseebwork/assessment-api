@@ -1,27 +1,30 @@
 version: '3.8'
 
+networks:
+  assessment-master-network:
+    driver: bridge
+
 services:
-  assessment:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - "7067:5000"
+  flask:
+    build: .
+    container_name: assessment-api
     volumes:
       - .:/app
+    ports:
+      - "9003:5000"
+      - 5000:5000
+    restart: always
     networks:
       - assessment-master-network
 
   chroma:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    command: ["chroma", "run", "--path", "db"]
+    image: chromadb/chroma:latest  
+    container_name: chroma-db  
+    ports:
+      - "8000:8000"  
+    environment:
+      CHROMA_DB_DIR: /app/db
     volumes:
       - .:/app
     networks:
       - assessment-master-network
-
-networks:
-  assessment-master-network:
-    driver: bridge

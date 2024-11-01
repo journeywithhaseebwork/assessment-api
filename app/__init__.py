@@ -1,7 +1,10 @@
 from flask import Flask
-from config import Config
+from app.config import Config
+from dotenv import load_dotenv
+import os
 
 def create_app():
+    load_dotenv()
     app = Flask(__name__)
     app.config.from_object(Config)
 
