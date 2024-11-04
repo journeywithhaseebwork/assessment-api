@@ -95,7 +95,7 @@ By default, the API will be available at http://localhost:5000.
 
 7. Run the database:
     ```bash
-    chroma run --path app/api/db 
+    chroma run --path app/app/db 
 By default, the database will be available at http://localhost:8088.
 Usage
 Generating Assessments

@@ -2,15 +2,19 @@ import os
 import chromadb
 from chromadb.utils import embedding_functions
 from sentence_transformers import SentenceTransformer
+from chromadb.config import Settings
 
 class ChromaDBManager:
     def __init__(self, db_impl="duckdb+parquet", persist_directory="/app/db/"):
-        self.client = chromadb.HttpClient(host='localhost', port=8088)
+        self.settings = Settings(db_impl=db_impl, persist_directory=persist_directory)
+        self.client = chromadb.HttpClient(host='localhost', port=8000, settings=self.settings)
         self.embedding_function = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
         self.embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+        self.persist_directory = persist_directory
+
     def create_collection(self, name):
         return self.client.create_collection(name=name, embedding_function=self.embedding_function)
-    
+
     def get_collection(self, name):
         return self.client.get_collection(name=name, embedding_function=self.embedding_function)
     
