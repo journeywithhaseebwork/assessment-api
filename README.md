@@ -96,7 +96,7 @@ By default, the API will be available at http://localhost:5000.
 7. Run the database:
     ```bash
     chroma run --path app/api/db 
-By default, the database will be available at http://localhost:8000.
+By default, the database will be available at http://localhost:8088.
 Usage
 Generating Assessments
 To generate an assessment, send a POST request to the /generate endpoint with the necessary parameters in JSON format.

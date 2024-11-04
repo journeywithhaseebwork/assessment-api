@@ -4,8 +4,8 @@ from chromadb.utils import embedding_functions
 from sentence_transformers import SentenceTransformer
 
 class ChromaDBManager:
-    def __init__(self, db_impl="duckdb+parquet", persist_directory="db/"):
-        self.client = chromadb.HttpClient(host='localhost', port=8000)
+    def __init__(self, db_impl="duckdb+parquet", persist_directory="/app/db/"):
+        self.client = chromadb.HttpClient(host='localhost', port=8088)
         self.embedding_function = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
         self.embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
     def create_collection(self, name):

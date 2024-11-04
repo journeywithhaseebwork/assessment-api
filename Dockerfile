@@ -10,8 +10,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 RUN python -m nltk.downloader punkt
 
-RUN pip install chroma
-
 EXPOSE 5000
 
 CMD ["python", "run.py"]
