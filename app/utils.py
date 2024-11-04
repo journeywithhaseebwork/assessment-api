@@ -103,7 +103,7 @@ def process_files(request):
         return jsonify({"error": str(e)}), 500
 
 def get_db_manager():
-    return ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+    return ChromaDBManager(persist_directory="app/db")
 
 def generate_assessment_prompt(user_inputs):
     logging.info("generate_assessment_prompt")
