@@ -103,7 +103,7 @@ def process_files(request):
         return jsonify({"error": str(e)}), 500
 
 def get_db_manager():
-    return ChromaDBManager(persist_directory="/app/db")
+    return ChromaDBManager()
 
 def generate_assessment_prompt(user_inputs):
     logging.info("generate_assessment_prompt")

@@ -30,12 +30,6 @@ def extract_text_from_pdf(pdf_bytes):
         })
     return all_sentences
 
-def extract_text_from_image(image_bytes):
-    img = Image.open(io.BytesIO(image_bytes))
-    extracted_text = pytesseract.image_to_string(img)
-    sentences = nltk.sent_tokenize(extracted_text)
-    return sentences
-
 def save_content_to_html(content, filename):
     try:
         with open(filename, 'w', encoding='utf-8') as file:
