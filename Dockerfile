@@ -8,9 +8,6 @@ RUN apt-get update && \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-RUN mkdir -p /usr/share/nltk_data/tokenizers/punkt/ 
-RUN python -m nltk.downloader -d /usr/share/nltk_data punkt
-
 EXPOSE 5000
 
 CMD ["python", "run.py"]
