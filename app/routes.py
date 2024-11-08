@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify, current_app
+from flask import Blueprint, request, jsonify, current_app, render_template
 from .utils import ChromaDBManager, generate_assessments
 from .services import allowed_file, extract_text_from_pdf, save_content_to_html, extract_text_from_image
 from sentence_transformers import SentenceTransformer
@@ -19,6 +19,10 @@ swaggerui_blueprint = get_swaggerui_blueprint(
     }
 )
 main.register_blueprint(swaggerui_blueprint, url_prefix=SWAGGER_URL)
+
+@main.route('/', methods=['GET'])
+def index():
+    return render_template('index.html')
 
 @main.route('/generate-assessment/', methods=['POST'])
 def create_assessment():
@@ -63,7 +67,7 @@ def upload_files():
                         "pages": pdf_pages
                     })
 
-        db_manager = ChromaDBManager()
+        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
         collection = db_manager.get_or_create_collection(name="assessment")
 
         documents = []

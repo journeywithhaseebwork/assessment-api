@@ -29,7 +29,9 @@ Make sure you have the following installed:
 2. Run docker command:
     1. activate docker container
     2. ```bash
-        docker-compose up --build
+        docker-compose up --build -d
+    3. ```bash
+        docker compose run chroma run --path /app/db
 
 OR
 
