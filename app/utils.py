@@ -15,7 +15,7 @@ import os
 from sentence_transformers import SentenceTransformer
 from chromadb import Client
 from chromadb.utils import embedding_functions
-
+from bs4 import BeautifulSoup
 from .models import ChromaDBManager
 
 from .model_request import make_request
@@ -119,7 +119,7 @@ def generate_assessment_prompt(user_inputs):
 
     prompt = f"""   
     Create a high-quality assessment based on these parameters:
-
+    - Module: {user_inputs['module']}
     - Type: {user_inputs['assessment_type']}
     - Text: {user_inputs['extracted_text']}
     - Grade: {user_inputs['grade']}
@@ -131,7 +131,7 @@ def generate_assessment_prompt(user_inputs):
     - Sections: {sections_details}
     - Time: {user_inputs['time_limit']}
     - User Message: {user_inputs['user_message']}
-
+    
     Instructions:
     1. Follow user's intent from User Message.
     2. Adhere to all parameters.
@@ -233,8 +233,9 @@ def generate_assessments(user_inputs):
         html_file_name = "assessment_prompt.html"
         generated_response = generate_assessment_prompt(user_inputs)
         save_content_to_html(generated_response, html_file_name)
+        cleaned_response = BeautifulSoup(generated_response, "html.parser").get_text()
         doc = docx.Document()
-        for line in generated_response.splitlines():
+        for line in cleaned_response.splitlines():
             if line.strip() == "":
                 continue
             if "**" in line:
@@ -245,8 +246,12 @@ def generate_assessments(user_inputs):
                     doc.add_heading(heading_text, level=2)
             else:
                 doc.add_paragraph(line)
-        working_directory = os.getcwd()
-        file_path = os.path.join(working_directory, file_name)
+        working_directory = os.getcwd()  
+        files_directory = os.path.join(working_directory, 'files')  
+
+        if not os.path.exists(files_directory):
+            os.makedirs(files_directory)
+        file_path = os.path.join(files_directory, file_name)
         doc.save(file_path)
 
         logging.info(f"Generated Response: {generated_response}")
@@ -262,6 +267,7 @@ def generate_assessments(user_inputs):
         school = user_inputs["school"]
         grade = user_inputs["grade"]
         subject = user_inputs["subject"]
+        module = user_inputs["module"]
         assessment_data = []
         for i, text in enumerate(generated_response):
             document_id = f"{document_base_id}_{i + 1}"
@@ -269,7 +275,9 @@ def generate_assessments(user_inputs):
                 'grade': grade,
                 'subject': subject,
                 'school': school,
-                'created_at': formatted_dateTime
+                'module': module,
+                'created_at': formatted_dateTime,
+               
             }
             collection.add(
                 documents=[text],
@@ -283,12 +291,13 @@ def generate_assessments(user_inputs):
             "documents_count": len(assessment_data),
             "generated_response": generated_response
         }
-
+        file_url = f"download/{file_name}"
         return jsonify({
             "assessment": {
                 "message": "Assessment prepared successfully.",
                 "assessment_data": assessment_data,
-                "collections": collection_details
+                "collections": collection_details,
+                 "file_url": file_url 
             }
         })
 

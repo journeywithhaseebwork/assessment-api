@@ -6,7 +6,9 @@ from flask_swagger_ui import get_swaggerui_blueprint
 from werkzeug.utils import secure_filename
 import json
 import os
-
+import uuid
+from flask import send_from_directory
+import logging
 main = Blueprint('main', __name__)
 
 SWAGGER_URL = '/swagger'
@@ -29,21 +31,25 @@ def create_assessment():
     user_inputs = request.json
     return generate_assessments(user_inputs)
 
+def generate_parent_id():
+    return str(uuid.uuid4())
+
 current_id = 0
 @main.route('/upload_files', methods=['POST'])
 def upload_files():
+    # return jsonify({ 'error' : request.form}),400
     global current_id
     current_id += 1
-    parent_id = str(current_id)
+    parent_id = generate_parent_id() #str(current_id)
     grade = request.form.get('grade')
     subject = request.form.get('subject')
     chapter = request.form.get('chapter')
     school = request.form.get('school')
     syllabus = request.form.get('syllabus')
-
+    module = request.form.get('module')
     try:
         if 'file' not in request.files:
-            return jsonify({'error': 'No file part'}), 400
+            return jsonify({'error': 'No file attached'}), 400
         files = request.files.getlist('file')
         all_pages = []
 
@@ -89,7 +95,8 @@ def upload_files():
                 "grade": grade,
                 "school": school,
                 "subject": subject,
-                "syllabus": syllabus
+                "syllabus": syllabus,
+                "module": module
             } for _ in range(len(documents))]
         )
 
@@ -101,7 +108,8 @@ def upload_files():
             "chapter": chapter,
             "school": school,
             "syllabus": syllabus,
-            "success": "Chapter has been uploaded successfully"
+            "module": module,
+            "success": "Assignment has been uploaded successfully"
         }), 200
 
     except Exception as e:
@@ -251,3 +259,58 @@ data = {
 @main.route('/get-data', methods=['GET'])
 def get_array_data():
     return jsonify(data)
+
+@main.route('/clear_collection', methods=['GET'])
+def clear_collection():
+    try:
+        # Initialize ChromaDB manager with the correct persist directory
+        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+
+        # Get or create the collection (this does not delete the collection itself)
+        collection = db_manager.get_or_create_collection(name="assessment")
+
+        # Retrieve all documents from the collection
+        results = db_manager.get_documents(collection)
+
+        # Extract document IDs and metadata
+        document_ids = results.get('ids', [])
+        if not document_ids:
+            return jsonify({"message": "No documents to delete in the collection"}), 200
+        
+        # Proceed with deleting documents using the extracted IDs
+        db_manager.delete_documents(collection=collection, ids=document_ids)
+
+        return jsonify({
+            "success": "All documents have been deleted from the collection, collection structure is intact"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# The files directory inside the container
+UPLOAD_FOLDER = '/app/files'
+
+@main.route('/download/<filename>')
+def download_file(filename):
+    try:
+        # Construct the full file path inside /app/files
+        file_path = os.path.join(UPLOAD_FOLDER, filename)
+        logging.debug(f"Full file path: {file_path}")
+
+        # Check if the file exists
+        if os.path.exists(file_path):
+            logging.debug(f"File found at: {file_path}")
+            return send_from_directory(UPLOAD_FOLDER, filename)
+        else:
+            logging.error(f"File not found at: {file_path}")
+            return jsonify({"error": "File not found"}), 404
+    except Exception as e:
+        logging.error(f"Error serving file: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+
+
+
+
+

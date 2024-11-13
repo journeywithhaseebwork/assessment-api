@@ -3,7 +3,7 @@ import io
 import pytesseract
 from pdf2image import convert_from_bytes
 from transformers import AutoTokenizer
-
+import os
 tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
 def allowed_file(filename):
@@ -28,8 +28,16 @@ def extract_text_from_pdf(pdf_bytes):
 
 def save_content_to_html(content, filename):
     try:
-        with open(filename, 'w', encoding='utf-8') as file:
+        
+        files_directory = os.path.join(os.getcwd(), 'files')  
+        if not os.path.exists(files_directory):
+            os.makedirs(files_directory)  
+            print(f"Created directory: {files_directory}")
+        file_path = os.path.join(files_directory, filename)
+        with open(file_path, 'w', encoding='utf-8') as file:
             file.write(content)
-        print(f"Content successfully saved to {filename}")
+        
+        print(f"Content successfully saved to {file_path}")
+
     except Exception as e:
         print(f"An error occurred while saving the file: {e}")
