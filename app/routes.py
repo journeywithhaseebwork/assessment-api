@@ -67,7 +67,7 @@ def upload_files():
                         "pages": pdf_pages
                     })
 
-        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
 
         documents = []
