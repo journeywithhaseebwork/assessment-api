@@ -16,7 +16,7 @@ class ChromaDBManager:
         self.client = None
         try:
             # Attempt to connect to ChromaDB
-            self.client = chromadb.HttpClient(host='http://chroma', port=8000, settings=self.settings)
+            self.client = chromadb.HttpClient(host='chroma', port=8000, settings=self.settings)
         except Exception as e:
             # Log the error if the connection fails
             logging.error("Failed to connect to ChromaDB: %s", str(e))
