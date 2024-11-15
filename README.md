@@ -29,7 +29,9 @@ Make sure you have the following installed:
 2. Run docker command:
     1. activate docker container
     2. ```bash
-        docker-compose up --build
+        docker-compose up --build -d
+    3. ```bash
+        docker compose run chroma run --path /app/db
 
 OR
 
@@ -95,8 +97,8 @@ By default, the API will be available at http://localhost:5000.
 
 7. Run the database:
     ```bash
-    chroma run --path app/api/db 
-By default, the database will be available at http://localhost:8000.
+    chroma run --path app/app/db 
+By default, the database will be available at http://localhost:8088.
 Usage
 Generating Assessments
 To generate an assessment, send a POST request to the /generate endpoint with the necessary parameters in JSON format.

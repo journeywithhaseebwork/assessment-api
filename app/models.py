@@ -1,16 +1,33 @@
 import os
 import chromadb
+import logging
 from chromadb.utils import embedding_functions
 from sentence_transformers import SentenceTransformer
+from chromadb.config import Settings
+
+
+# Configure logging
+logging.basicConfig(level=logging.ERROR, filename='chroma_db_errors.log', 
+                    format='%(asctime)s - %(levelname)s - %(message)s')
 
 class ChromaDBManager:
-    def __init__(self, db_impl="duckdb+parquet", persist_directory="db/"):
-        self.client = chromadb.HttpClient(host='localhost', port=8080)
+    def __init__(self, persist_directory="/app/db/"):
+        self.settings = Settings(persist_directory=persist_directory)
+        self.client = None
+        try:
+            # Attempt to connect to ChromaDB
+            self.client = chromadb.HttpClient(host='chroma', port=8000, settings=self.settings)
+        except Exception as e:
+            # Log the error if the connection fails
+            logging.error("Failed to connect to ChromaDB: %s", str(e))
+            print("Error: Unable to connect to ChromaDB. Check chroma_db_errors.log for details.")
+
         self.embedding_function = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
         self.embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
+
     def create_collection(self, name):
         return self.client.create_collection(name=name, embedding_function=self.embedding_function)
-    
+
     def get_collection(self, name):
         return self.client.get_collection(name=name, embedding_function=self.embedding_function)
     

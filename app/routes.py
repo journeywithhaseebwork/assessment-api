@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify, current_app
+from flask import Blueprint, request, jsonify, current_app, render_template
 from .utils import ChromaDBManager, generate_assessments
 from .services import allowed_file, extract_text_from_pdf, save_content_to_html, extract_text_from_image
 from sentence_transformers import SentenceTransformer
@@ -19,6 +19,10 @@ swaggerui_blueprint = get_swaggerui_blueprint(
     }
 )
 main.register_blueprint(swaggerui_blueprint, url_prefix=SWAGGER_URL)
+
+@main.route('/', methods=['GET'])
+def index():
+    return render_template('index.html')
 
 @main.route('/generate-assessment/', methods=['POST'])
 def create_assessment():
@@ -63,7 +67,7 @@ def upload_files():
                         "pages": pdf_pages
                     })
 
-        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
 
         documents = []
@@ -115,7 +119,7 @@ def retrieve_data():
     syllabus = request.args.get('syllabus')
 
     try:
-        db_manager = ChromaDBManager(persist_directory="/app/db")
+        db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
         where_clause = {"chapter": {"$eq": chapter}}
 
@@ -155,7 +159,7 @@ def retrieve_data():
 def retrieve_data_by_id():
     doc_id = request.args.get('id')
     try:
-        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
         results = db_manager.get_documents(collection, ids=[doc_id])
         if not results['documents']:
@@ -181,7 +185,7 @@ def retrieve_by_parent_id():
     parent_id = request.args.get('parent_id')
 
     try:
-        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
         results = db_manager.get_documents(collection, where={"parent_id": {"$eq": parent_id}})
         if not results['documents']:
@@ -206,7 +210,7 @@ def retrieve_by_parent_id():
 @main.route('/get_all_parent_ids_metadata', methods=['GET'])
 def get_all_parent_ids_metadata():
     try:
-        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
         results = db_manager.get_documents(collection, include=["metadatas"])
         parent_ids_metadata = {}

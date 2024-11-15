@@ -1,40 +1,30 @@
 from PIL import Image
 import io
 import pytesseract
-import nltk
 from pdf2image import convert_from_bytes
+from transformers import AutoTokenizer
 
-nltk.download('punkt')
+tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'pdf'}
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
-def extract_text_from_image(image_bytes):
-    img = Image.open(io.BytesIO(image_bytes))
-    extracted_text = pytesseract.image_to_string(img)
-    sentences = nltk.sent_tokenize(extracted_text)
+def extract_text_from_image(image_bytes): 
+    img = Image.open(io.BytesIO(image_bytes)) 
+    extracted_text = pytesseract.image_to_string(img) 
+    sentences = tokenizer.tokenize(extracted_text) 
     return sentences
 
-def extract_text_from_pdf(pdf_bytes):
-    images = convert_from_bytes(pdf_bytes)
-    all_sentences = []
-    for page_num, img in enumerate(images, start=1):
-        img_bytes = io.BytesIO()
-        img.save(img_bytes, format='JPEG')
-        img_bytes.seek(0)
-
-        sentences = extract_text_from_image(img_bytes.read())
-        all_sentences.append({
-            "page": page_num,
-            "sentences": sentences
-        })
+def extract_text_from_pdf(pdf_bytes): 
+    images = convert_from_bytes(pdf_bytes) 
+    all_sentences = [] 
+    for page_num, img in enumerate(images, start=1): 
+        img_bytes = io.BytesIO() 
+        img.save(img_bytes, format='JPEG') 
+        img_bytes.seek(0) 
+        sentences = extract_text_from_image(img_bytes.read()) 
+        all_sentences.append({ "page": page_num, "sentences": sentences }) 
     return all_sentences
-
-def extract_text_from_image(image_bytes):
-    img = Image.open(io.BytesIO(image_bytes))
-    extracted_text = pytesseract.image_to_string(img)
-    sentences = nltk.sent_tokenize(extracted_text)
-    return sentences
 
 def save_content_to_html(content, filename):
     try:
