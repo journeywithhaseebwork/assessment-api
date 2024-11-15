@@ -13,6 +13,7 @@ logging.basicConfig(level=logging.ERROR, filename='chroma_db_errors.log',
 class ChromaDBManager:
     def __init__(self, persist_directory="/app/db/"):
         self.settings = Settings(persist_directory=persist_directory)
+        self.client = None
         try:
             # Attempt to connect to ChromaDB
             self.client = chromadb.HttpClient(host='http://chroma', port=8000, settings=self.settings)
