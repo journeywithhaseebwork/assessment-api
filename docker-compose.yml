@@ -12,7 +12,7 @@ services:
       - .:/app
     ports:
       - "9003:5000"
-      - 5000:5000
+      - "5000:5000"
     restart: always
     networks:
       - assessment-master-network
