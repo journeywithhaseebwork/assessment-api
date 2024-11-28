@@ -27,6 +27,6 @@ def make_request(prompt):
             response_data = response.json()
             return response_data.get("response", "No response received")
         else:
-            return f"Error: {response.status_code}, {response.text}"
+            return f"Error: {response.status_code}, text:{response.text}, url:{url}, data:{data}"
     except requests.exceptions.RequestException as e:
         return f"Request failed: {str(e)}"
