@@ -228,83 +228,21 @@ def generate_assessment_prompt(user_inputs):
     return response
 
 def generate_assessments(user_inputs):
+    # generate assessment and send to laravel
     try:
-        file_name = "assessment_prompt.docx"
-        html_file_name = "assessment_prompt.html"
         generated_response = generate_assessment_prompt(user_inputs)
-        save_content_to_html(generated_response, html_file_name)
-        cleaned_response = BeautifulSoup(generated_response, "html.parser").get_text()
-        doc = docx.Document()
-        for line in cleaned_response.splitlines():
-            if line.strip() == "":
-                continue
-            if "**" in line:
-                heading_text = line.replace("**", "").strip()
-                if "Assessment Type" in heading_text or "Sections" in heading_text:
-                    doc.add_heading(heading_text, level=1)
-                else:
-                    doc.add_heading(heading_text, level=2)
-            else:
-                doc.add_paragraph(line)
-        working_directory = os.getcwd()  
-        files_directory = os.path.join(working_directory, 'files')  
-
-        if not os.path.exists(files_directory):
-            os.makedirs(files_directory)
-        file_path = os.path.join(files_directory, file_name)
-        doc.save(file_path)
-
-        logging.info(f"Generated Response: {generated_response}")
 
         if not generated_response:
             raise Exception("Failed to generate valid questions.")
-        current_dateTime = datetime.now()
-        formatted_dateTime = current_dateTime.strftime("%Y_%m_%d_%H_%M_%S_%f")
-        collection_name = f"{user_inputs['grade']}_{user_inputs['subject']}_{formatted_dateTime}".replace(" ", "_")
-        collection = chroma_client.create_collection(collection_name)
-        embeddings = sentence_transformer_ef(generated_response)
-        document_base_id = str(uuid.uuid4())
-        school = user_inputs["school"]
-        grade = user_inputs["grade"]
-        subject = user_inputs["subject"]
-        module = user_inputs["module"]
-        assessment_data = []
-        for i, text in enumerate(generated_response):
-            document_id = f"{document_base_id}_{i + 1}"
-            metadata = {
-                'grade': grade,
-                'subject': subject,
-                'school': school,
-                'module': module,
-                'created_at': formatted_dateTime,
-               
-            }
-            collection.add(
-                documents=[text],
-                embeddings=[embeddings[i]],
-                metadatas=[metadata],
-                ids=document_id
-            )
-        assessment_data.append(text)
-        collection_details = {
-            "name": collection_name,
-            "documents_count": len(assessment_data),
-            "generated_response": generated_response
-        }
-        file_url = f"download/{file_name}"
+        
         return jsonify({
             "assessment": {
                 "message": "Assessment prepared successfully.",
-                "assessment_data": assessment_data,
-                "collections": collection_details,
-                 "file_url": file_url 
+                "assessment_data": generated_response
             }
         })
 
     except Exception as e:
-        logging.error(f"Error in generate_assessments: {e}")
         return jsonify({
-            "assessment": {
-                "error": str(e)
-            }
+            "error": str(e)
         })
