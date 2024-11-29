@@ -15,7 +15,7 @@ import os
 from sentence_transformers import SentenceTransformer
 from chromadb import Client
 from chromadb.utils import embedding_functions
-
+from bs4 import BeautifulSoup
 from .models import ChromaDBManager
 
 from .model_request import make_request
@@ -119,7 +119,7 @@ def generate_assessment_prompt(user_inputs):
 
     prompt = f"""   
     Create a high-quality assessment based on these parameters:
-
+    - Module: {user_inputs['module']}
     - Type: {user_inputs['assessment_type']}
     - Text: {user_inputs['extracted_text']}
     - Grade: {user_inputs['grade']}
@@ -131,7 +131,7 @@ def generate_assessment_prompt(user_inputs):
     - Sections: {sections_details}
     - Time: {user_inputs['time_limit']}
     - User Message: {user_inputs['user_message']}
-
+    
     Instructions:
     1. Follow user's intent from User Message.
     2. Adhere to all parameters.
@@ -228,74 +228,21 @@ def generate_assessment_prompt(user_inputs):
     return response
 
 def generate_assessments(user_inputs):
+    # generate assessment and send to laravel
     try:
-        file_name = "assessment_prompt.docx"
-        html_file_name = "assessment_prompt.html"
         generated_response = generate_assessment_prompt(user_inputs)
-        save_content_to_html(generated_response, html_file_name)
-        doc = docx.Document()
-        for line in generated_response.splitlines():
-            if line.strip() == "":
-                continue
-            if "**" in line:
-                heading_text = line.replace("**", "").strip()
-                if "Assessment Type" in heading_text or "Sections" in heading_text:
-                    doc.add_heading(heading_text, level=1)
-                else:
-                    doc.add_heading(heading_text, level=2)
-            else:
-                doc.add_paragraph(line)
-        working_directory = os.getcwd()
-        file_path = os.path.join(working_directory, file_name)
-        doc.save(file_path)
-
-        logging.info(f"Generated Response: {generated_response}")
 
         if not generated_response:
             raise Exception("Failed to generate valid questions.")
-        current_dateTime = datetime.now()
-        formatted_dateTime = current_dateTime.strftime("%Y_%m_%d_%H_%M_%S_%f")
-        collection_name = f"{user_inputs['grade']}_{user_inputs['subject']}_{formatted_dateTime}".replace(" ", "_")
-        collection = chroma_client.create_collection(collection_name)
-        embeddings = sentence_transformer_ef(generated_response)
-        document_base_id = str(uuid.uuid4())
-        school = user_inputs["school"]
-        grade = user_inputs["grade"]
-        subject = user_inputs["subject"]
-        assessment_data = []
-        for i, text in enumerate(generated_response):
-            document_id = f"{document_base_id}_{i + 1}"
-            metadata = {
-                'grade': grade,
-                'subject': subject,
-                'school': school,
-                'created_at': formatted_dateTime
-            }
-            collection.add(
-                documents=[text],
-                embeddings=[embeddings[i]],
-                metadatas=[metadata],
-                ids=document_id
-            )
-        assessment_data.append(text)
-        collection_details = {
-            "name": collection_name,
-            "documents_count": len(assessment_data),
-            "generated_response": generated_response
-        }
-
+        
         return jsonify({
             "assessment": {
                 "message": "Assessment prepared successfully.",
-                "assessment_data": assessment_data,
-                "collections": collection_details
+                "assessment_data": generated_response
             }
         })
 
     except Exception as e:
-        logging.error(f"Error in generate_assessments: {e}")
         return jsonify({
-            "assessment": {
-                "error": str(e)
-            }
+            "error": str(e)
         })

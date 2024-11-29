@@ -13,15 +13,8 @@ logging.basicConfig(level=logging.ERROR, filename='chroma_db_errors.log',
 class ChromaDBManager:
     def __init__(self, persist_directory="/app/db/"):
         self.settings = Settings(persist_directory=persist_directory)
-        self.client = None
-        try:
-            # Attempt to connect to ChromaDB
-            self.client = chromadb.HttpClient(host='chroma', port=8000, settings=self.settings)
-        except Exception as e:
-            # Log the error if the connection fails
-            logging.error("Failed to connect to ChromaDB: %s", str(e))
-            print("Error: Unable to connect to ChromaDB. Check chroma_db_errors.log for details.")
-
+        # self.client = chromadb.HttpClient(host='localhost', port=8000, settings=self.settings)
+        self.client = chromadb.HttpClient(host='chroma', port=8000)
         self.embedding_function = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
         self.embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
 

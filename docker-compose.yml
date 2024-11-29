@@ -4,6 +4,7 @@ networks:
   assessment-master-network:
     driver: bridge
 
+
 services:
   flask:
     build: .
@@ -20,8 +21,8 @@ services:
   chroma:
     image: chromadb/chroma:latest  
     container_name: assessment-chroma-db  
-    ports:
-      - "8088:8000"
+    # ports:
+    #   - "8088:8000"
     environment:
       CHROMA_DB_DIR: /app/db
     volumes:
