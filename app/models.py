@@ -1,8 +1,14 @@
 import os
 import chromadb
+import logging
 from chromadb.utils import embedding_functions
 from sentence_transformers import SentenceTransformer
 from chromadb.config import Settings
+
+
+# Configure logging
+logging.basicConfig(level=logging.ERROR, filename='chroma_db_errors.log', 
+                    format='%(asctime)s - %(levelname)s - %(message)s')
 
 class ChromaDBManager:
     def __init__(self, persist_directory="/app/db/"):
