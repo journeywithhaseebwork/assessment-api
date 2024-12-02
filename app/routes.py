@@ -260,6 +260,889 @@ data = {
 def get_array_data():
     return jsonify(data)
 
+
+# Syllabus APIS
+
+@main.route('/syllabus', methods=['GET'])
+def syllabus():
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="syllabus")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+
+        if not results['documents']:
+            return jsonify({"error": "No syllabuses found"}), 404
+        
+        syllabus_data = {
+            results['ids'][i]: {"name": results['documents'][i]}
+            for i in range(len(results['documents']))
+        }
+
+        return jsonify({
+            "syllabus": syllabus_data,
+            "success": "Syllabus Retrieved"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+@main.route('/syllabus/create', methods=['POST'])
+def create_syllabus():
+    name = request.form.get('name')  
+    if not name:
+        return jsonify({"error": "Name is required"}), 400 
+
+    try:
+        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        collection = db_manager.get_or_create_collection(name="syllabus")
+        embeddings = [[0.0] * 768]  # Placeholder for embeddings i.e 768 dimensions
+        syllabus_id = str(uuid.uuid4())  #  unique ID generation
+        
+        # creation
+        db_manager.add_documents(
+            collection=collection,
+            documents=[name], 
+            ids=[syllabus_id],  
+            embeddings=embeddings,  
+            metadatas=[{"id": syllabus_id, "name": name}]
+        )
+        
+        return jsonify({
+            "id": syllabus_id,
+            "name": name,
+            "success": "Syllabus Created Successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    
+
+
+@main.route('/syllabus/edit', methods=['GET'])
+def edit_syllabus():
+    syllabus_id = request.args.get('id')  
+
+    if not syllabus_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="syllabus")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        if syllabus_id not in results['ids']:
+            return jsonify({"error": "Syllabus not found"}), 404
+        index = results['ids'].index(syllabus_id)
+        syllabus_name = results['documents'][index]
+
+        return jsonify({
+            "data": {
+                "id": syllabus_id,
+                "name": syllabus_name,
+            },
+            "success": "Syllabus retrieved successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@main.route('/syllabus/view', methods=['GET'])
+def view_syllabus():
+    syllabus_id = request.args.get('id')  
+
+    if not syllabus_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="syllabus")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        if syllabus_id not in results['ids']:
+            return jsonify({"error": "Syllabus not found"}), 404
+        index = results['ids'].index(syllabus_id)
+        syllabus_name = results['documents'][index]
+
+        return jsonify({
+            "data": {
+                "id": syllabus_id,
+                "name": syllabus_name,
+            },
+            "success": "Syllabus retrieved successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@main.route('/syllabus/delete', methods=['DELETE'])
+def delete_syllabus():
+    syllabus_id = request.args.get('id') 
+
+    if not syllabus_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="syllabus")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        syllabus_metadata = next((meta for meta in results['metadatas'] if meta.get('id') == syllabus_id), None)
+
+        if not syllabus_metadata:
+            return jsonify({"error": "Syllabus not found"}), 404
+
+        # using id delete syllabus
+        db_manager.delete_documents(collection, ids=[syllabus_id])
+
+        return jsonify({
+            "data": {
+                "id": syllabus_id,
+                "message": "Syllabus deleted successfully"
+            },
+            "success": "Syllabus deleted successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@main.route('/syllabus/delete/all', methods=['DELETE'])
+def delete_all_syllabuses():
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="syllabus")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+
+        # get docs and metadata
+        if not results['documents'] or not results['metadatas']:
+            return jsonify({"error": "No syllabuses found"}), 404
+        syllabus_ids = results['ids'] 
+        
+        # Delete all syllabuses by their IDs
+        db_manager.delete_documents(collection, ids=syllabus_ids)
+
+        return jsonify({
+            "success": f"All syllabuses deleted successfully. Total deleted: {len(syllabus_ids)}"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@main.route('/syllabus/update', methods=['PUT'])
+def update_syllabus():
+    syllabus_id = request.args.get('id')
+    new_name = request.form.get('name')
+
+    if not syllabus_id:
+        return jsonify({"error": "ID is required"}), 400
+    
+    if not new_name:
+        return jsonify({"error": "Name is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="syllabus")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        documents = results.get('documents', [])
+        metadatas = results.get('metadatas', [])
+        syllabus = None
+        for metadata in metadatas:
+            if metadata.get('id') == syllabus_id:
+                syllabus = metadata
+                break
+        
+        if syllabus is None:
+            return jsonify({"error": "Syllabus not found"}), 404
+        
+        index = metadatas.index(syllabus)
+        documents[index] = new_name
+        metadatas[index] = {"name": new_name}
+
+        # 768-dimensional embeddings
+        embedding_function = SentenceTransformer("paraphrase-mpnet-base-v2")  
+        new_embedding = embedding_function.encode(new_name).tolist()  
+        db_manager.update_documents(
+            collection=collection,
+            documents=[new_name], 
+            ids=[syllabus_id],  
+            embeddings=[new_embedding],  
+            metadatas=[{"name": new_name}]  
+        )
+
+        return jsonify({
+            "data": {
+                "id": syllabus_id,
+                "name": new_name
+            },
+            "success": "Syllabus updated successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# School APIS
+
+@main.route('/school', methods=['GET'])
+def school():
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="school")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+
+        if not results['documents']:
+            return jsonify({"error": "No school found"}), 404
+        
+        syllabus_data = {
+            results['ids'][i]: {"name": results['documents'][i]}
+            for i in range(len(results['documents']))
+        }
+
+        return jsonify({
+            "school": syllabus_data,
+            "success": "School Retrieved"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+@main.route('/school/create', methods=['POST'])
+def create_school():
+    name = request.form.get('name')  
+    if not name:
+        return jsonify({"error": "Name is required"}), 400 
+
+    try:
+        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        collection = db_manager.get_or_create_collection(name="school")
+        embeddings = [[0.0] * 768]  # Placeholder for embeddings i.e 768 dimensions
+        school_id = str(uuid.uuid4())  #  unique ID generation
+        
+        # creation
+        db_manager.add_documents(
+            collection=collection,
+            documents=[name], 
+            ids=[school_id],  
+            embeddings=embeddings,  
+            metadatas=[{"id": school_id, "name": name}]
+        )
+        
+        return jsonify({
+            "id": school_id,
+            "name": name,
+            "success": "School Created Successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    
+
+
+@main.route('/school/edit', methods=['GET'])
+def edit_school():
+    school_id = request.args.get('id')  
+
+    if not school_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="school")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        if school_id not in results['ids']:
+            return jsonify({"error": "School not found"}), 404
+        index = results['ids'].index(school_id)
+        school_name = results['documents'][index]
+
+        return jsonify({
+            "data": {
+                "id": school_id,
+                "name": school_name,
+            },
+            "success": "School retrieved successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@main.route('/school/view', methods=['GET'])
+def view_school():
+    school_id = request.args.get('id')  
+
+    if not school_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="school")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        if school_id not in results['ids']:
+            return jsonify({"error": "School not found"}), 404
+        index = results['ids'].index(school_id)
+        school_name = results['documents'][index]
+
+        return jsonify({
+            "data": {
+                "id": school_id,
+                "name": school_name,
+            },
+            "success": "School retrieved successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@main.route('/school/delete', methods=['DELETE'])
+def delete_school():
+    school_id = request.args.get('id') 
+
+    if not school_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="school")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        school_metadata = next((meta for meta in results['metadatas'] if meta.get('id') == school_id), None)
+
+        if not school_metadata:
+            return jsonify({"error": "School not found"}), 404
+
+        # using id delete school
+        db_manager.delete_documents(collection, ids=[school_id])
+
+        return jsonify({
+            "data": {
+                "id": school_id,
+                "message": "School deleted successfully"
+            },
+            "success": "School deleted successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@main.route('/school/delete/all', methods=['DELETE'])
+def delete_all_schools():
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="school")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+
+        # get docs and metadata
+        if not results['documents'] or not results['metadatas']:
+            return jsonify({"error": "No Schools found"}), 404
+        school_ids = results['ids'] 
+        
+        # Delete all schooles by their IDs
+        db_manager.delete_documents(collection, ids=school_ids)
+
+        return jsonify({
+            "success": f"All Schools deleted successfully. Total deleted: {len(school_ids)}"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@main.route('/school/update', methods=['PUT'])
+def update_school():
+    school_id = request.args.get('id')
+    new_name = request.form.get('name')
+
+    if not school_id:
+        return jsonify({"error": "ID is required"}), 400
+    
+    if not new_name:
+        return jsonify({"error": "New name is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="school")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        documents = results.get('documents', [])
+        metadatas = results.get('metadatas', [])
+        school = None
+        for metadata in metadatas:
+            if metadata.get('id') == school_id:
+                school = metadata
+                break
+        
+        if school is None:
+            return jsonify({"error": "School not found"}), 404
+        
+        index = metadatas.index(school)
+        documents[index] = new_name
+        metadatas[index] = {"name": new_name}
+
+        # 768-dimensional embeddings
+        embedding_function = SentenceTransformer("paraphrase-mpnet-base-v2")  
+        new_embedding = embedding_function.encode(new_name).tolist()  
+        db_manager.update_documents(
+            collection=collection,
+            documents=[new_name], 
+            ids=[school_id],  
+            embeddings=[new_embedding],  
+            metadatas=[{"name": new_name}]  
+        )
+
+        return jsonify({
+            "data": {
+                "id": school_id,
+                "name": new_name
+            },
+            "success": "School updated successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# SUBJECT API
+
+@main.route('/subject', methods=['GET'])
+def subject():
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="subject")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+
+        if not results['documents']:
+            return jsonify({"error": "No subject found"}), 404
+        
+        syllabus_data = {
+            results['ids'][i]: {"name": results['documents'][i]}
+            for i in range(len(results['documents']))
+        }
+
+        return jsonify({
+            "subject": syllabus_data,
+            "success": "subject Retrieved"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+@main.route('/subject/create', methods=['POST'])
+def create_subject():
+    name = request.form.get('name')  
+    if not name:
+        return jsonify({"error": "Name is required"}), 400 
+
+    try:
+        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        collection = db_manager.get_or_create_collection(name="subject")
+        embeddings = [[0.0] * 768]  # Placeholder for embeddings i.e 768 dimensions
+        subject_id = str(uuid.uuid4())  #  unique ID generation
+        
+        # creation
+        db_manager.add_documents(
+            collection=collection,
+            documents=[name], 
+            ids=[subject_id],  
+            embeddings=embeddings,  
+            metadatas=[{"id": subject_id, "name": name}]
+        )
+        
+        return jsonify({
+            "id": subject_id,
+            "name": name,
+            "success": "Subject Created Successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    
+
+
+@main.route('/subject/edit', methods=['GET'])
+def edit_subject():
+    subject_id = request.args.get('id')  
+
+    if not subject_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="subject")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        if subject_id not in results['ids']:
+            return jsonify({"error": "Subject not found"}), 404
+        index = results['ids'].index(subject_id)
+        subject_name = results['documents'][index]
+
+        return jsonify({
+            "data": {
+                "id": subject_id,
+                "name": subject_name,
+            },
+            "success": "Subject retrieved successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@main.route('/subject/view', methods=['GET'])
+def view_subject():
+    subject_id = request.args.get('id')  
+
+    if not subject_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="subject")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        if subject_id not in results['ids']:
+            return jsonify({"error": "Subject not found"}), 404
+        index = results['ids'].index(subject_id)
+        subject_name = results['documents'][index]
+
+        return jsonify({
+            "data": {
+                "id": subject_id,
+                "name": subject_name,
+            },
+            "success": "Subject retrieved successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@main.route('/subject/delete', methods=['DELETE'])
+def delete_subject():
+    subject_id = request.args.get('id') 
+
+    if not subject_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="subject")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        subject_metadata = next((meta for meta in results['metadatas'] if meta.get('id') == subject_id), None)
+
+        if not subject_metadata:
+            return jsonify({"error": "Subject not found"}), 404
+
+        # using id delete subject
+        db_manager.delete_documents(collection, ids=[subject_id])
+
+        return jsonify({
+            "data": {
+                "id": subject_id,
+                "message": "Subject deleted successfully"
+            },
+            "success": "Subject deleted successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@main.route('/subject/delete/all', methods=['DELETE'])
+def delete_all_subjects():
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="subject")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+
+        # get docs and metadata
+        if not results['documents'] or not results['metadatas']:
+            return jsonify({"error": "No Subject found"}), 404
+        subject_ids = results['ids'] 
+        
+        # Delete all subjectes by their IDs
+        db_manager.delete_documents(collection, ids=subject_ids)
+
+        return jsonify({
+            "success": f"All Subject deleted successfully. Total deleted: {len(subject_ids)}"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@main.route('/subject/update', methods=['PUT'])
+def update_subject():
+    subject_id = request.args.get('id')
+    new_name = request.form.get('name')
+
+    if not subject_id:
+        return jsonify({"error": "ID is required"}), 400
+    
+    if not new_name:
+        return jsonify({"error": "Name is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="subject")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        documents = results.get('documents', [])
+        metadatas = results.get('metadatas', [])
+        subject = None
+        for metadata in metadatas:
+            if metadata.get('id') == subject_id:
+                subject = metadata
+                break
+        
+        if subject is None:
+            return jsonify({"error": "Subject not found"}), 404
+        
+        index = metadatas.index(subject)
+        documents[index] = new_name
+        metadatas[index] = {"name": new_name}
+
+        # 768-dimensional embeddings
+        embedding_function = SentenceTransformer("paraphrase-mpnet-base-v2")  
+        new_embedding = embedding_function.encode(new_name).tolist()  
+        db_manager.update_documents(
+            collection=collection,
+            documents=[new_name], 
+            ids=[subject_id],  
+            embeddings=[new_embedding],  
+            metadatas=[{"name": new_name}]  
+        )
+
+        return jsonify({
+            "data": {
+                "id": subject_id,
+                "name": new_name
+            },
+            "success": "Subject updated successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+# CHAPTERS APIS
+
+@main.route('/chapter', methods=['GET'])
+def chapter():
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="chapter")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+
+        if not results['documents']:
+            return jsonify({"error": "No Chapter found"}), 404
+        
+        syllabus_data = {
+            results['ids'][i]: {"name": results['documents'][i]}
+            for i in range(len(results['documents']))
+        }
+
+        return jsonify({
+            "chapter": syllabus_data,
+            "success": "Chapter Retrieved"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+@main.route('/chapter/create', methods=['POST'])
+def create_chapter():
+    name = request.form.get('name')  
+    if not name:
+        return jsonify({"error": "Name is required"}), 400 
+
+    try:
+        db_manager = ChromaDBManager(persist_directory="/home/qt-dev/Projects/db")
+        collection = db_manager.get_or_create_collection(name="chapter")
+        embeddings = [[0.0] * 768]  # Placeholder for embeddings i.e 768 dimensions
+        chapter_id = str(uuid.uuid4())  #  unique ID generation
+        
+        # creation
+        db_manager.add_documents(
+            collection=collection,
+            documents=[name], 
+            ids=[chapter_id],  
+            embeddings=embeddings,  
+            metadatas=[{"id": chapter_id, "name": name}]
+        )
+        
+        return jsonify({
+            "id": chapter_id,
+            "name": name,
+            "success": "Chapter Created Successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+    
+
+
+@main.route('/chapter/edit', methods=['GET'])
+def edit_chapter():
+    chapter_id = request.args.get('id')  
+
+    if not chapter_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="chapter")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        if chapter_id not in results['ids']:
+            return jsonify({"error": "chapter not found"}), 404
+        index = results['ids'].index(chapter_id)
+        chapter_name = results['documents'][index]
+
+        return jsonify({
+            "data": {
+                "id": chapter_id,
+                "name": chapter_name,
+            },
+            "success": "Chapter retrieved successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@main.route('/chapter/view', methods=['GET'])
+def view_chapter():
+    chapter_id = request.args.get('id')  
+
+    if not chapter_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="chapter")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        if chapter_id not in results['ids']:
+            return jsonify({"error": "Chapter not found"}), 404
+        index = results['ids'].index(chapter_id)
+        chapter_name = results['documents'][index]
+
+        return jsonify({
+            "data": {
+                "id": chapter_id,
+                "name": chapter_name,
+            },
+            "success": "Chapter retrieved successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@main.route('/chapter/delete', methods=['DELETE'])
+def delete_chapter():
+    chapter_id = request.args.get('id') 
+
+    if not chapter_id:
+        return jsonify({"error": "ID is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="chapter")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        chapter_metadata = next((meta for meta in results['metadatas'] if meta.get('id') == chapter_id), None)
+
+        if not chapter_metadata:
+            return jsonify({"error": "Chapter not found"}), 404
+
+        # using id delete chapter
+        db_manager.delete_documents(collection, ids=[chapter_id])
+
+        return jsonify({
+            "data": {
+                "id": chapter_id,
+                "message": "Chapter deleted successfully"
+            },
+            "success": "Chapter deleted successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@main.route('/chapter/delete/all', methods=['DELETE'])
+def delete_all_chapters():
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="chapter")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+
+        # get docs and metadata
+        if not results['documents'] or not results['metadatas']:
+            return jsonify({"error": "No Chapter found"}), 404
+        chapter_ids = results['ids'] 
+        
+        # Delete all chapteres by their IDs
+        db_manager.delete_documents(collection, ids=chapter_ids)
+
+        return jsonify({
+            "success": f"All Chapters deleted successfully. Total deleted: {len(chapter_ids)}"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@main.route('/chapter/update', methods=['PUT'])
+def update_chapter():
+    chapter_id = request.args.get('id')
+    new_name = request.form.get('name')
+
+    if not chapter_id:
+        return jsonify({"error": "ID is required"}), 400
+    
+    if not new_name:
+        return jsonify({"error": "Name is required"}), 400
+
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="chapter")
+        results = db_manager.get_documents(collection, include=["documents", "metadatas"])
+        documents = results.get('documents', [])
+        metadatas = results.get('metadatas', [])
+        chapter = None
+        for metadata in metadatas:
+            if metadata.get('id') == chapter_id:
+                chapter = metadata
+                break
+        
+        if chapter is None:
+            return jsonify({"error": "Chapter not found"}), 404
+        
+        index = metadatas.index(chapter)
+        documents[index] = new_name
+        metadatas[index] = {"name": new_name}
+
+        # 768-dimensional embeddings
+        embedding_function = SentenceTransformer("paraphrase-mpnet-base-v2")  
+        new_embedding = embedding_function.encode(new_name).tolist()  
+        db_manager.update_documents(
+            collection=collection,
+            documents=[new_name], 
+            ids=[chapter_id],  
+            embeddings=[new_embedding],  
+            metadatas=[{"name": new_name}]  
+        )
+
+        return jsonify({
+            "data": {
+                "id": chapter_id,
+                "name": new_name
+            },
+            "success": "Chapter updated successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+
+    
 @main.route('/clear_collection', methods=['GET'])
 def clear_collection():
     try:
