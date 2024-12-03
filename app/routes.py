@@ -274,7 +274,7 @@ def syllabus():
             return jsonify({"error": "No syllabuses found"}), 404
         
         syllabus_data = {
-            results['ids'][i]: {"name": results['documents'][i]}
+            results['ids'][i]: results['documents'][i]
             for i in range(len(results['documents']))
         }
 
@@ -494,7 +494,7 @@ def school():
             return jsonify({"error": "No school found"}), 404
         
         syllabus_data = {
-            results['ids'][i]: {"name": results['documents'][i]}
+            results['ids'][i]: results['documents'][i]
             for i in range(len(results['documents']))
         }
 
@@ -714,7 +714,7 @@ def subject():
             return jsonify({"error": "No subject found"}), 404
         
         syllabus_data = {
-            results['ids'][i]: {"name": results['documents'][i]}
+            results['ids'][i]: results['documents'][i]
             for i in range(len(results['documents']))
         }
 
@@ -934,7 +934,7 @@ def chapter():
             return jsonify({"error": "No Chapter found"}), 404
         
         syllabus_data = {
-            results['ids'][i]: {"name": results['documents'][i]}
+            results['ids'][i]: results['documents'][i]
             for i in range(len(results['documents']))
         }
 
