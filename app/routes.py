@@ -270,8 +270,8 @@ def syllabus():
         collection = db_manager.get_or_create_collection(name="syllabus")
         results = db_manager.get_documents(collection, include=["documents", "metadatas"])
 
-        if not results['documents']:
-            return jsonify({"error": "No syllabuses found"}), 404
+        # if not results['documents']:
+        #     return jsonify({"error": "No syllabuses found"}), 404
         
         syllabus_data = {
             results['ids'][i]: results['documents'][i]
@@ -413,8 +413,8 @@ def delete_all_syllabuses():
         results = db_manager.get_documents(collection, include=["documents", "metadatas"])
 
         # get docs and metadata
-        if not results['documents'] or not results['metadatas']:
-            return jsonify({"error": "No syllabuses found"}), 404
+        # if not results['documents'] or not results['metadatas']:
+        #     return jsonify({"error": "No syllabuses found"}), 404
         syllabus_ids = results['ids'] 
         
         # Delete all syllabuses by their IDs
@@ -490,8 +490,8 @@ def school():
         collection = db_manager.get_or_create_collection(name="school")
         results = db_manager.get_documents(collection, include=["documents", "metadatas"])
 
-        if not results['documents']:
-            return jsonify({"error": "No school found"}), 404
+        # if not results['documents']:
+        #     return jsonify({"error": "No school found"}), 404
         
         school_data = {
             results['ids'][i]: results['documents'][i]
@@ -633,8 +633,8 @@ def delete_all_schools():
         results = db_manager.get_documents(collection, include=["documents", "metadatas"])
 
         # get docs and metadata
-        if not results['documents'] or not results['metadatas']:
-            return jsonify({"error": "No Schools found"}), 404
+        # if not results['documents'] or not results['metadatas']:
+        #     return jsonify({"error": "No Schools found"}), 404
         school_ids = results['ids'] 
         
         # Delete all schooles by their IDs
@@ -710,8 +710,8 @@ def subject():
         collection = db_manager.get_or_create_collection(name="subject")
         results = db_manager.get_documents(collection, include=["documents", "metadatas"])
 
-        if not results['documents']:
-            return jsonify({"error": "No subject found"}), 404
+        # if not results['documents']:
+        #     return jsonify({"error": "No subject found"}), 404
         
         subject_data = {
             results['ids'][i]: results['documents'][i]
@@ -853,8 +853,8 @@ def delete_all_subjects():
         results = db_manager.get_documents(collection, include=["documents", "metadatas"])
 
         # get docs and metadata
-        if not results['documents'] or not results['metadatas']:
-            return jsonify({"error": "No Subject found"}), 404
+        # if not results['documents'] or not results['metadatas']:
+        #     return jsonify({"error": "No Subject found"}), 404
         subject_ids = results['ids'] 
         
         # Delete all subjectes by their IDs
@@ -930,8 +930,8 @@ def chapter():
         collection = db_manager.get_or_create_collection(name="chapter")
         results = db_manager.get_documents(collection, include=["documents", "metadatas"])
 
-        if not results['documents']:
-            return jsonify({"error": "No Chapter found"}), 404
+        # if not results['documents']:
+        #     return jsonify({"error": "No Chapter found"}), 404
         
         chapter_data = {
             results['ids'][i]: results['documents'][i]
@@ -1073,8 +1073,8 @@ def delete_all_chapters():
         results = db_manager.get_documents(collection, include=["documents", "metadatas"])
 
         # get docs and metadata
-        if not results['documents'] or not results['metadatas']:
-            return jsonify({"error": "No Chapter found"}), 404
+        # if not results['documents'] or not results['metadatas']:
+        #     return jsonify({"error": "No Chapter found"}), 404
         chapter_ids = results['ids'] 
         
         # Delete all chapteres by their IDs
