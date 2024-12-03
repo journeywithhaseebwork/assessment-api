@@ -289,7 +289,7 @@ def syllabus():
 
 @main.route('/syllabus/create', methods=['POST'])
 def create_syllabus():
-    name = request.form.get('name')  
+    name = request.json.get('name')  
     if not name:
         return jsonify({"error": "Name is required"}), 400 
 
@@ -396,9 +396,9 @@ def delete_syllabus():
         return jsonify({
             "data": {
                 "id": syllabus_id,
-                "message": "Syllabus deleted successfully"
+                "message": "Syllabus Deleted Successfully"
             },
-            "success": "Syllabus deleted successfully"
+            "success": "Syllabus Deleted Duccessfully"
         }), 200
 
     except Exception as e:
@@ -421,7 +421,7 @@ def delete_all_syllabuses():
         db_manager.delete_documents(collection, ids=syllabus_ids)
 
         return jsonify({
-            "success": f"All syllabuses deleted successfully. Total deleted: {len(syllabus_ids)}"
+            "success": f"All syllabuses Deleted Successfully. Total deleted: {len(syllabus_ids)}"
         }), 200
 
     except Exception as e:
@@ -430,8 +430,8 @@ def delete_all_syllabuses():
 
 @main.route('/syllabus/update', methods=['PUT'])
 def update_syllabus():
-    syllabus_id = request.args.get('id')
-    new_name = request.form.get('name')
+    syllabus_id = request.json.get('id')
+    new_name = request.json.get('name')
 
     if not syllabus_id:
         return jsonify({"error": "ID is required"}), 400
@@ -474,7 +474,7 @@ def update_syllabus():
                 "id": syllabus_id,
                 "name": new_name
             },
-            "success": "Syllabus updated successfully"
+            "success": "Syllabus Updated Successfully"
         }), 200
 
     except Exception as e:
@@ -493,13 +493,13 @@ def school():
         if not results['documents']:
             return jsonify({"error": "No school found"}), 404
         
-        syllabus_data = {
+        school_data = {
             results['ids'][i]: results['documents'][i]
             for i in range(len(results['documents']))
         }
 
         return jsonify({
-            "school": syllabus_data,
+            "school": school_data,
             "success": "School Retrieved"
         }), 200
 
@@ -509,7 +509,7 @@ def school():
 
 @main.route('/school/create', methods=['POST'])
 def create_school():
-    name = request.form.get('name')  
+    name = request.json.get('name')  
     if not name:
         return jsonify({"error": "Name is required"}), 400 
 
@@ -616,9 +616,9 @@ def delete_school():
         return jsonify({
             "data": {
                 "id": school_id,
-                "message": "School deleted successfully"
+                "message": "School Deleted Successfully"
             },
-            "success": "School deleted successfully"
+            "success": "School Deleted Successfully"
         }), 200
 
     except Exception as e:
@@ -641,7 +641,7 @@ def delete_all_schools():
         db_manager.delete_documents(collection, ids=school_ids)
 
         return jsonify({
-            "success": f"All Schools deleted successfully. Total deleted: {len(school_ids)}"
+            "success": f"All Schools Deleted Successfully. Total deleted: {len(school_ids)}"
         }), 200
 
     except Exception as e:
@@ -650,14 +650,14 @@ def delete_all_schools():
 
 @main.route('/school/update', methods=['PUT'])
 def update_school():
-    school_id = request.args.get('id')
-    new_name = request.form.get('name')
+    school_id = request.json.get('id')
+    new_name = request.json.get('name')
 
     if not school_id:
         return jsonify({"error": "ID is required"}), 400
     
     if not new_name:
-        return jsonify({"error": "New name is required"}), 400
+        return jsonify({"error": "Name is required"}), 400
 
     try:
         db_manager = ChromaDBManager()
@@ -694,7 +694,7 @@ def update_school():
                 "id": school_id,
                 "name": new_name
             },
-            "success": "School updated successfully"
+            "success": "School Updated Successfully"
         }), 200
 
     except Exception as e:
@@ -713,13 +713,13 @@ def subject():
         if not results['documents']:
             return jsonify({"error": "No subject found"}), 404
         
-        syllabus_data = {
+        subject_data = {
             results['ids'][i]: results['documents'][i]
             for i in range(len(results['documents']))
         }
 
         return jsonify({
-            "subject": syllabus_data,
+            "subject": subject_data,
             "success": "subject Retrieved"
         }), 200
 
@@ -729,7 +729,7 @@ def subject():
 
 @main.route('/subject/create', methods=['POST'])
 def create_subject():
-    name = request.form.get('name')  
+    name = request.json.get('name')  
     if not name:
         return jsonify({"error": "Name is required"}), 400 
 
@@ -836,9 +836,9 @@ def delete_subject():
         return jsonify({
             "data": {
                 "id": subject_id,
-                "message": "Subject deleted successfully"
+                "message": "Subject Deleted Successfully"
             },
-            "success": "Subject deleted successfully"
+            "success": "Subject Deleted Successfully"
         }), 200
 
     except Exception as e:
@@ -861,7 +861,7 @@ def delete_all_subjects():
         db_manager.delete_documents(collection, ids=subject_ids)
 
         return jsonify({
-            "success": f"All Subject deleted successfully. Total deleted: {len(subject_ids)}"
+            "success": f"All Subject Deleted Successfully. Total deleted: {len(subject_ids)}"
         }), 200
 
     except Exception as e:
@@ -870,8 +870,8 @@ def delete_all_subjects():
 
 @main.route('/subject/update', methods=['PUT'])
 def update_subject():
-    subject_id = request.args.get('id')
-    new_name = request.form.get('name')
+    subject_id = request.json.get('id')
+    new_name = request.json.get('name')
 
     if not subject_id:
         return jsonify({"error": "ID is required"}), 400
@@ -914,7 +914,7 @@ def update_subject():
                 "id": subject_id,
                 "name": new_name
             },
-            "success": "Subject updated successfully"
+            "success": "Subject Updated Successfully"
         }), 200
 
     except Exception as e:
@@ -933,13 +933,13 @@ def chapter():
         if not results['documents']:
             return jsonify({"error": "No Chapter found"}), 404
         
-        syllabus_data = {
+        chapter_data = {
             results['ids'][i]: results['documents'][i]
             for i in range(len(results['documents']))
         }
 
         return jsonify({
-            "chapter": syllabus_data,
+            "chapter": chapter_data,
             "success": "Chapter Retrieved"
         }), 200
 
@@ -949,7 +949,7 @@ def chapter():
 
 @main.route('/chapter/create', methods=['POST'])
 def create_chapter():
-    name = request.form.get('name')  
+    name = request.json.get('name')  
     if not name:
         return jsonify({"error": "Name is required"}), 400 
 
@@ -1056,9 +1056,9 @@ def delete_chapter():
         return jsonify({
             "data": {
                 "id": chapter_id,
-                "message": "Chapter deleted successfully"
+                "message": "Chapter Deleted Successfully"
             },
-            "success": "Chapter deleted successfully"
+            "success": "Chapter Deleted Successfully"
         }), 200
 
     except Exception as e:
@@ -1081,7 +1081,7 @@ def delete_all_chapters():
         db_manager.delete_documents(collection, ids=chapter_ids)
 
         return jsonify({
-            "success": f"All Chapters deleted successfully. Total deleted: {len(chapter_ids)}"
+            "success": f"All Chapters Deleted Successfully. Total deleted: {len(chapter_ids)}"
         }), 200
 
     except Exception as e:
@@ -1090,8 +1090,8 @@ def delete_all_chapters():
 
 @main.route('/chapter/update', methods=['PUT'])
 def update_chapter():
-    chapter_id = request.args.get('id')
-    new_name = request.form.get('name')
+    chapter_id = request.json.get('id')
+    new_name = request.json.get('name')
 
     if not chapter_id:
         return jsonify({"error": "ID is required"}), 400
@@ -1134,7 +1134,7 @@ def update_chapter():
                 "id": chapter_id,
                 "name": new_name
             },
-            "success": "Chapter updated successfully"
+            "success": "Chapter Updated Successfully"
         }), 200
 
     except Exception as e:
