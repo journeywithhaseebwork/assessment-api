@@ -253,15 +253,51 @@ def get_data():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
     
-data = {
-    "class": list(range(1, 11)),
-    "subjects": ["Math", "English", "Social Studies", "Physics", "Chemistry", "Biology"],
-    "question_type": ["Multiple Choice Question", "Fill in the Blanks", "True/False", "Match The Column"]
-}
 
 @main.route('/get-data', methods=['GET'])
 def get_array_data():
-    return jsonify(data)
+    try:
+        db_manager = ChromaDBManager()
+        syllabus_collection = db_manager.get_or_create_collection(name="syllabus")
+        syllabus_results = db_manager.get_documents(syllabus_collection, include=["documents", "metadatas"])
+        syllabus_data = {
+            syllabus_results['ids'][i]: syllabus_results['documents'][i]
+            for i in range(len(syllabus_results['documents']))
+        }
+        school_collection = db_manager.get_or_create_collection(name="school")
+        school_results = db_manager.get_documents(school_collection, include=["documents", "metadatas"])
+        school_data = {
+            school_results['ids'][i]: school_results['documents'][i]
+            for i in range(len(school_results['documents']))
+        }
+        subject_collection = db_manager.get_or_create_collection(name="subject")
+        subject_results = db_manager.get_documents(subject_collection, include=["documents", "metadatas"])
+        subject_data = {
+            subject_results['ids'][i]: subject_results['documents'][i]
+            for i in range(len(subject_results['documents']))
+        }
+        chapter_collection = db_manager.get_or_create_collection(name="chapter")
+        chapter_results = db_manager.get_documents(chapter_collection, include=["documents", "metadatas"])
+        chapter_data = {
+            chapter_results['ids'][i]: chapter_results['documents'][i]
+            for i in range(len(chapter_results['documents']))
+        }
+        data = {
+            'syllabus':syllabus_data,
+            'school':school_data,
+            'subjects':subject_data,
+            'chapter':chapter_data,
+            'class':list(range(1, 11))
+        }
+
+        return jsonify({
+            "data": data,
+            "success": "Data Retrieved"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 
 
 # Syllabus APIS
