@@ -47,6 +47,7 @@ def upload_files():
     school = request.form.get('school')
     syllabus = request.form.get('syllabus')
     module = request.form.get('module')
+    user_id = request.form.get('user_id')
     try:
         if 'file' not in request.files:
             return jsonify({'error': 'No file attached'}), 400
@@ -96,7 +97,8 @@ def upload_files():
                 "school": school,
                 "subject": subject,
                 "syllabus": syllabus,
-                "module": module
+                "module": module,
+                "user_id": user_id
             } for _ in range(len(documents))]
         )
 
@@ -218,9 +220,10 @@ def retrieve_by_parent_id():
 @main.route('/get_all_parent_ids_metadata', methods=['GET'])
 def get_all_parent_ids_metadata():
     try:
+        user_id = request.args.get('user_id')
         db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
-        results = db_manager.get_documents(collection, include=["metadatas"])
+        results = db_manager.get_documents(collection, include=["metadatas"], where={"user_id": {"$eq": user_id}})
         parent_ids_metadata = {}
         for meta in results['metadatas']:
             parent_id = meta['parent_id']
@@ -1143,7 +1146,7 @@ def update_chapter():
 
 
     
-@main.route('/clear_collection', methods=['GET'])
+@main.route('/assessment/clear_collection', methods=['GET'])
 def clear_collection():
     try:
         # Initialize ChromaDB manager with the correct persist directory
