@@ -47,6 +47,7 @@ def upload_files():
     school = request.form.get('school')
     syllabus = request.form.get('syllabus')
     module = request.form.get('module')
+    user_id = request.form.get('user_id')
     try:
         if 'file' not in request.files:
             return jsonify({'error': 'No file attached'}), 400
@@ -96,7 +97,8 @@ def upload_files():
                 "school": school,
                 "subject": subject,
                 "syllabus": syllabus,
-                "module": module
+                "module": module,
+                "user_id": user_id
             } for _ in range(len(documents))]
         )
 
@@ -190,37 +192,47 @@ def retrieve_data_by_id():
 
 @main.route('/retrieve_by_parent_id', methods=['GET'])
 def retrieve_by_parent_id():
-    parent_id = request.args.get('parent_id')
+    parent_ids = request.args.get('parent_id')
+
+    if not parent_ids:
+        return jsonify({"error": "parent_id is required"}), 400
+    
+    parent_ids_list = parent_ids.split(',')
 
     try:
         db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
-        results = db_manager.get_documents(collection, where={"parent_id": {"$eq": parent_id}})
+
+        results = db_manager.get_documents(collection, where={"parent_id": {"$in": parent_ids_list}})
+        
         if not results['documents']:
             return jsonify({
-                "error": "No data available matching the provided Parent ID"
+                "error": "No data available matching the provided Parent IDs"
             }), 404
+        
         retrieved_documents = [
             {"document": doc, "metadata": meta}
             for doc, meta in zip(results['documents'], results['metadatas'])
         ]
 
         return jsonify({
-            "parent_id": parent_id,
+            "parent_ids": parent_ids_list,
             "retrieved_documents": retrieved_documents,
             "success": "Data has been retrieved successfully"
         }), 200
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
     
     
 @main.route('/get_all_parent_ids_metadata', methods=['GET'])
 def get_all_parent_ids_metadata():
     try:
+        user_id = request.args.get('user_id')
         db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
-        results = db_manager.get_documents(collection, include=["metadatas"])
+        results = db_manager.get_documents(collection, include=["metadatas"], where={"user_id": {"$eq": user_id}})
         parent_ids_metadata = {}
         for meta in results['metadatas']:
             parent_id = meta['parent_id']
@@ -250,15 +262,51 @@ def get_data():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
     
-data = {
-    "class": list(range(1, 11)),
-    "subjects": ["Math", "English", "Social Studies", "Physics", "Chemistry", "Biology"],
-    "question_type": ["Multiple Choice Question", "Fill in the Blanks", "True/False", "Match The Column"]
-}
 
 @main.route('/get-data', methods=['GET'])
 def get_array_data():
-    return jsonify(data)
+    try:
+        db_manager = ChromaDBManager()
+        syllabus_collection = db_manager.get_or_create_collection(name="syllabus")
+        syllabus_results = db_manager.get_documents(syllabus_collection, include=["documents", "metadatas"])
+        syllabus_data = {
+            syllabus_results['ids'][i]: syllabus_results['documents'][i]
+            for i in range(len(syllabus_results['documents']))
+        }
+        school_collection = db_manager.get_or_create_collection(name="school")
+        school_results = db_manager.get_documents(school_collection, include=["documents", "metadatas"])
+        school_data = {
+            school_results['ids'][i]: school_results['documents'][i]
+            for i in range(len(school_results['documents']))
+        }
+        subject_collection = db_manager.get_or_create_collection(name="subject")
+        subject_results = db_manager.get_documents(subject_collection, include=["documents", "metadatas"])
+        subject_data = {
+            subject_results['ids'][i]: subject_results['documents'][i]
+            for i in range(len(subject_results['documents']))
+        }
+        chapter_collection = db_manager.get_or_create_collection(name="chapter")
+        chapter_results = db_manager.get_documents(chapter_collection, include=["documents", "metadatas"])
+        chapter_data = {
+            chapter_results['ids'][i]: chapter_results['documents'][i]
+            for i in range(len(chapter_results['documents']))
+        }
+        data = {
+            'syllabus':syllabus_data,
+            'school':school_data,
+            'subjects':subject_data,
+            'chapter':chapter_data,
+            'class':list(range(1, 11))
+        }
+
+        return jsonify({
+            "data": data,
+            "success": "Data Retrieved"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 
 
 # Syllabus APIS
@@ -1143,7 +1191,7 @@ def update_chapter():
 
 
     
-@main.route('/clear_collection', methods=['GET'])
+@main.route('/assessment/clear_collection', methods=['GET'])
 def clear_collection():
     try:
         # Initialize ChromaDB manager with the correct persist directory
