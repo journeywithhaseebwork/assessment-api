@@ -106,17 +106,27 @@ def get_db_manager():
     return ChromaDBManager()
 
 def generate_assessment_prompt(user_inputs):
-    logging.info("generate_assessment_prompt")
+    # logging.info("generate_assessment_prompt")
     
     # Section details
     if 'sections' in user_inputs and user_inputs['sections']:
-        sections_details = "\n".join([f"- **{name}**: {type_}" for section in user_inputs['sections'] for name, type_ in zip(section['name'], section['type'])])
+            sections_details = "\n".join([f"- **{name}**: {type_}" for section in user_inputs['sections'] for name, type_ in zip(section['name'], section['type'])])
     else:
         sections_details = "None provided."
-    structure_details = "\n".join([f"- **{type_}**: {num}" for structure in user_inputs['structure'] for type_, num in zip(structure['type'], structure['number_of_question'])])
-
-    types = [item["type"] for item in user_inputs["structure"]]
-
+    
+    structure_details = []
+    for structure in user_inputs['structure']:
+        logging.info(user_inputs['marks_allocation'])
+        for type_, num in zip(structure['type'], structure['number_of_question']):
+            marks = user_inputs['marks_allocation'].get(type_, 0) 
+            structure_details.append({
+                'type': type_,
+                'num': int(num),
+                'marks': int(marks)
+            })
+            
+#     - User Message: {user_inputs['user_message']}
+#     1. Follow user's intent from User Message.
     prompt = f"""   
     Create a high-quality assessment based on these parameters:
     - Module: {user_inputs['module']}
@@ -130,96 +140,98 @@ def generate_assessment_prompt(user_inputs):
     - Marks: {user_inputs['marks_allocation']}
     - Sections: {sections_details}
     - Time: {user_inputs['time_limit']}
-    - User Message: {user_inputs['user_message']}
+
     
     Instructions:
-    1. Follow user's intent from User Message.
-    2. Adhere to all parameters.
-    3. Create a complete assessment with varied question types.
-    4. Maintain specified difficulty level.
-    5. Allocate marks as instructed.
-    6. Structure assessment into specified sections.
+
+    1. Adhere to all parameters.
+    2. Create a complete assessment with varied question types.
+    3. Maintain specified difficulty level.
+    4. Allocate marks as instructed.
+    5. Structure assessment into specified sections.
 
     Format the response in HTML.
     """
-    if "multiple_choice_questions" in structure_details:
-        prompt += """
-        For Multiple Choice Questions, use this structure:
-        <div class="question">
-            <p><strong>Q[number]:</strong> [Question text] ([marks] marks)</p>
-            <ol type="a">
-                <li>[Option A]</li>
-                <li>[Option B]</li>
-                <li>[Option C]</li>
-                <li>[Option D]</li>
-            </ol>
-        </div>
-        """
+    for structure in structure_details:
+        if structure['type'] == "multiple_choice_questions":
+            prompt += f"""
+            For Multiple Choice Questions, create {structure['num']} questions, each worth {structure['marks']} marks:
+            <div class="question">
+                <p><strong>Q[number]:</strong> [Question text] ({structure['marks']} marks)</p>
+                <ol type="a">
+                    <li>[Option A]</li>
+                    <li>[Option B]</li>
+                    <li>[Option C]</li>
+                    <li>[Option D]</li>
+                </ol>
+            </div>
+            """
 
-    # Check the structure for Fill in the blanks
-    if "fill_in_the_blanks" in structure_details:
-        prompt += """
-        For Fill in the blanks, use this structure:
-        <div class="question">
-            <p><strong>Q[number]:</strong> [Question text] <strong>__________</strong> ([marks] marks)</p>
-        </div>
-        """
 
-    # Check the structure for Match the column
-    if "match_the_column" in structure_details:
-        prompt += """
-        <div class="question">
-            <p><strong>Q[number]:</strong> Match the items in Column A with those in Column B ([marks] marks)</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Column A</th>
-                        <th>Column B</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>A. [Item A1]</td>
-                        <td>1. [Item B1]</td>
-                    </tr>
-                    <tr>
-                        <td>B. [Item A2]</td>
-                        <td>2. [Item B2]</td>
-                    </tr>
-                    <tr>
-                        <td>C. [Item A3]</td>
-                        <td>3. [Item B3]</td>
-                    </tr>
-                    <tr>
-                        <td>D. [Item A4]</td>
-                        <td>4. [Item B4]</td>
-                    </tr>
-                    <tr>
-                        <td>E. [Item A5]</td>
-                        <td>5. [Item B5]</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        """
+        elif structure['type'] == "fill_in_the_blanks":
+                prompt += f"""
+                For Fill in the Blanks, create {structure['num']} questions, each worth {structure['marks']} marks:
+                <div class="question">
+                    <p><strong>Q[number]:</strong> [Question text] <strong>__________</strong> ({structure['marks']} marks)</p>
+                </div>
+                """
+
+
+        elif structure['type'] == "match_the_column":
+                prompt += f"""
+                For Match the Column, create {structure['num']} questions, each worth {structure['marks']} marks:
+                <div class="question">
+                    <p><strong>Q[number]:</strong> Match the items in Column A with those in Column B ({structure['marks']} marks)</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Column A</th>
+                                <th>Column B</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>A. [Item A1]</td>
+                                <td>1. [Item B1]</td>
+                            </tr>
+                            <tr>
+                                <td>B. [Item A2]</td>
+                                <td>2. [Item B2]</td>
+                            </tr>
+                            <tr>
+                                <td>C. [Item A3]</td>
+                                <td>3. [Item B3]</td>
+                            </tr>
+                            <tr>
+                                <td>D. [Item A4]</td>
+                                <td>4. [Item B4]</td>
+                            </tr>
+                            <tr>
+                                <td>E. [Item A5]</td>
+                                <td>5. [Item B5]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                """
     
-    if "short_question_answer" in structure_details:
-        """
-        For Short Question Answer, use this structure:   
-        <div class="short-answer-question">
-            <p><strong>Q[number]:</strong> [Question text] ([marks] marks)</p>
-            <textarea rows="4" cols="50" placeholder="Write your answer here..."></textarea>
-        </div>
-        """
+        elif structure['type'] == "short_question_answer":
+                prompt += f"""
+                For Short Answer Questions, create {structure['num']} questions, each worth {structure['marks']} marks:
+                <div class="short-answer-question">
+                    <p><strong>Q[number]:</strong> [Question text] ({structure['marks']} marks)</p>
+                    <textarea rows="4" cols="50" placeholder="Write your answer here..."></textarea>
+                </div>
+                """
     
-    if "descriptive_question_answer" in structure_details:
-        """
-        For Descriptive Question Answer, use this structure:
-        <div class="descriptive-question">
-            <p><strong>Q[number]:</strong> [Question text] ([marks] marks)</p>
-            <textarea rows="8" cols="50" placeholder="Write your detailed answer here..."></textarea>
-        </div>
-        """
+        elif structure['type'] == "long_question_answer":
+                prompt += f"""
+                For Long Answer Questions, create {structure['num']} questions, each worth {structure['marks']} marks:
+                <div class="descriptive-question">
+                    <p><strong>Q[number]:</strong> [Question text] ({structure['marks']} marks)</p>
+                    <textarea rows="8" cols="50" placeholder="Write your detailed answer here..."></textarea>
+                </div>
+                """
     # token_count = estimate_token_count(prompt)
 
     # if token_count > TOKEN_LIMIT:
