@@ -149,6 +149,9 @@ def generate_assessment_prompt(user_inputs):
     3. Maintain specified difficulty level.
     4. Allocate marks as instructed.
     5. Structure assessment into specified sections.
+    6. **Do not include answers in your response.**
+    7. Ensure the format is in HTML.
+    8. Section Heading for each section must be bold and at center of page, there must be 1 line space before and after section heading.
 
     Format the response in HTML.
     """
@@ -230,6 +233,18 @@ def generate_assessment_prompt(user_inputs):
                 <div class="descriptive-question">
                     <p><strong>Q[number]:</strong> [Question text] ({structure['marks']} marks)</p>
                     <textarea rows="8" cols="50" placeholder="Write your detailed answer here..."></textarea>
+                </div>
+                """
+        
+        elif structure['type'] == "true_false":
+                prompt += f"""
+                For True/False Questions, create {structure['num']} questions, each worth {structure['marks']} marks:
+                <div class="true-false-question">
+                    <p><strong>Q[number]:</strong> [Question text] ({structure['marks']} marks)</p>
+                    <ol type="a">
+                        <li>True</li>
+                        <li>False</li>
+                    </ol>
                 </div>
                 """
     # token_count = estimate_token_count(prompt)
