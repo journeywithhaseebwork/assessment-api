@@ -274,8 +274,13 @@ def get_all_parent_ids_metadata():
         db_manager = ChromaDBManager()
         collection = db_manager.get_or_create_collection(name="assessment")
         results = db_manager.get_documents(collection, include=["metadatas"], where={"user_id": {"$eq": user_id}})
+        sorted_metadatas = sorted(
+            results['metadatas'], 
+            key=lambda meta: meta.get('parent_id', ''),  # Use created_at for sorting, fallback to empty string
+            reverse=True  # Descending order
+        )
         parent_ids_metadata = {}
-        for meta in results['metadatas']:
+        for meta in sorted_metadatas:
             parent_id = meta['parent_id']
             if parent_id not in parent_ids_metadata:
                 parent_ids_metadata[parent_id] = meta
