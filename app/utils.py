@@ -127,33 +127,42 @@ def generate_assessment_prompt(user_inputs):
             
 #     - User Message: {user_inputs['user_message']}
 #     1. Follow user's intent from User Message.
-    prompt = f"""   
-    Create a high-quality assessment based on these parameters:
-    - Module: {user_inputs['module']}
-    - Type: {user_inputs['assessment_type']}
-    - Text: {user_inputs['extracted_text']}
-    - Grade: {user_inputs['grade']}
-    - Subject: {user_inputs['subject']}
-    - Chapter: {user_inputs['chapter']}
-    - School: {user_inputs['school']}
-    - Difficulty: {user_inputs['difficulty']}
-    - Marks: {user_inputs['marks_allocation']}
-    - Sections: {sections_details}
-    - Time: {user_inputs['time_limit']}
+    # prompt = f"""   
+    # Create a high-quality assessment based on these parameters:
+    # - Module: {user_inputs['module']}
+    # - Type: {user_inputs['assessment_type']}
+    # - Text: {user_inputs['extracted_text']}
+    # - Grade: {user_inputs['grade']}
+    # - Subject: {user_inputs['subject']}
+    # - Chapter: {user_inputs['chapter']}
+    # - School: {user_inputs['school']}
+    # - Difficulty: {user_inputs['difficulty']}
+    # - Marks: {user_inputs['marks_allocation']}
+    # - Sections: {sections_details}
+    # - Time: {user_inputs['time_limit']}
 
     
-    Instructions:
+    # Instructions:
 
-    1. Adhere to all parameters.
-    2. Create a complete assessment with varied question types.
-    3. Maintain specified difficulty level.
-    4. Allocate marks as instructed.
-    5. Structure assessment into specified sections.
-    6. **Do not include answers in your response.**
-    7. Ensure the format is in HTML.
-    8. Section Heading for each section must be bold and at center of page, there must be 1 line space before and after section heading.
+    # 1. Adhere to all parameters.
+    # 2. Create a complete assessment with varied question types.
+    # 3. Maintain specified difficulty level.
+    # 4. Allocate marks as instructed.
+    # 5. Structure assessment into specified sections.
+    # 6. **Do not include answers in your response.**
+    # 7. Ensure the format is in HTML.
+    # 8. Section Heading for each section must be bold and at center of page, there must be 1 line space before and after section heading.
 
-    Format the response in HTML.
+    # Format the response in HTML.
+    # """
+
+    prompt = f"""
+    Please create exam for grade {user_inputs['grade']} students 
+    for {user_inputs['subject']} subject 
+    having difficulty {user_inputs['difficulty']}
+    based on the provided Text.
+    The provided text is from module {user_inputs['module']} of {user_inputs['subject']} book.
+    Follow user's intent from User Message i.e {user_inputs['user_message']}.
     """
     for structure in structure_details:
         if structure['type'] == "multiple_choice_questions":
