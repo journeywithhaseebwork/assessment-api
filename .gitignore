@@ -7,3 +7,4 @@ assessment_prompt.docx
 chroma_databse.py
 docker.txt
 db/
+chroma_db_errors.log
