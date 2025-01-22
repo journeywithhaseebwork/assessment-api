@@ -224,7 +224,48 @@ def retrieve_by_parent_id():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+
+@main.route('/delete_by_parent_id', methods=['GET'])
+def delete_by_parent_id():
+    parent_ids = request.args.get('parent_id')
+   
+    if not parent_ids:
+        return jsonify({"error": "parent_id is required"}), 400
     
+    parent_ids_list = parent_ids.split(',')
+    
+    try:
+        db_manager = ChromaDBManager()
+        collection = db_manager.get_or_create_collection(name="assessment")
+
+        # Retrieve documents matching the parent IDs
+        results = db_manager.get_documents(
+            collection,
+            where={"parent_id": {"$in": parent_ids_list}}
+        )
+
+        if not results['documents']:
+            return jsonify({
+                "error": "No data found matching the provided Parent IDs"
+            }), 404
+
+        # Extract document IDs
+        document_ids = results['ids']
+
+        # Delete documents by their IDs
+        delete_result = db_manager.delete_documents(
+            collection,
+            ids=document_ids
+        )
+
+        return jsonify({
+            "success": "Book has been deleted successfully"
+        }), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
     
 @main.route('/get_all_parent_ids_metadata', methods=['GET'])
 def get_all_parent_ids_metadata():
