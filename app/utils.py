@@ -163,6 +163,7 @@ def generate_assessment_prompt(user_inputs):
     based on the provided Text.
     The provided text is from module {user_inputs['module']} of {user_inputs['subject']} book.
     Follow user's intent from User Message i.e {user_inputs['user_message']}.
+    The provided text is as follows: {user_inputs['extracted_text']}
     """
     for structure in structure_details:
         if structure['type'] == "multiple_choice_questions":
