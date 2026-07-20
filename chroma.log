@@ -1,0 +1,286 @@
+[33mWARNING[0m:  [26-11-2024 07:15:37] chroma_server_nofile is set to 65535, but this is less than current soft limit of 1048576. chroma_server_nofile will not be set.
+[32mINFO[0m:     [26-11-2024 07:15:37] Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+[36mDEBUG[0m:    [26-11-2024 07:15:37] Starting component System
+[36mDEBUG[0m:    [26-11-2024 07:15:37] Starting component OpenTelemetryClient
+[36mDEBUG[0m:    [26-11-2024 07:15:37] Starting component SqliteDB
+[36mDEBUG[0m:    [26-11-2024 07:15:37] Starting component QuotaEnforcer
+[36mDEBUG[0m:    [26-11-2024 07:15:37] Starting component Posthog
+[36mDEBUG[0m:    [26-11-2024 07:15:37] Starting component SimpleRateLimitEnforcer
+[36mDEBUG[0m:    [26-11-2024 07:15:37] Starting component LocalSegmentManager
+[36mDEBUG[0m:    [26-11-2024 07:15:37] Starting component LocalExecutor
+[36mDEBUG[0m:    [26-11-2024 07:15:37] Starting component SegmentAPI
+[32mINFO[0m:     [26-11-2024 07:15:38] Started server process [[36m29[0m]
+[32mINFO[0m:     [26-11-2024 07:15:38] Waiting for application startup.
+[32mINFO[0m:     [26-11-2024 07:15:38] Application startup complete.
+[32mINFO[0m:     [26-11-2024 07:15:38] Uvicorn running on [1mhttp://localhost:8000[0m (Press CTRL+C to quit)
+[32mINFO[0m:     [26-11-2024 07:16:56] ::1:50176 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:16:56] ::1:50176 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:16:59] ::1:50192 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:00] ::1:50192 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:03] ::1:59252 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:03] ::1:59252 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:06] ::1:59268 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:06] ::1:59268 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:20] ::1:37218 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:20] ::1:37218 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:24] ::1:46136 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:24] ::1:46136 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:34] ::1:60828 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:34] ::1:60828 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:37] ::1:60842 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:17:37] ::1:60842 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:18:41] ::1:34266 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:18:41] ::1:34266 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:18:42] ::1:34276 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:18:43] ::1:34276 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:16] ::1:52662 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:16] ::1:52662 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:19] ::1:52670 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:25] ::1:52672 - "GET /api/v1/pre-flight-checks HTTP/1.1" 200
+[36mDEBUG[0m:    [26-11-2024 07:19:25] Starting component PersistentLocalHnswSegment
+[32mINFO[0m:     [26-11-2024 07:19:26] ::1:52672 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/add HTTP/1.1" 201
+[32mINFO[0m:     [26-11-2024 07:19:27] ::1:37694 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:27] ::1:37694 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:31] ::1:37708 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:31] ::1:37708 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:37] ::1:43542 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:37] ::1:43542 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:38] ::1:43546 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:19:38] ::1:43546 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:23:16] ::1:37928 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:23:16] ::1:37928 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:23:19] ::1:37938 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:23:19] ::1:37938 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:37:29] ::1:44710 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:37:29] ::1:44710 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:37:34] ::1:44726 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 07:37:34] ::1:44726 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[33mWARNING[0m:  [26-11-2024 10:39:57] chroma_server_nofile is set to 65535, but this is less than current soft limit of 1048576. chroma_server_nofile will not be set.
+[32mINFO[0m:     [26-11-2024 10:39:57] Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+[36mDEBUG[0m:    [26-11-2024 10:39:57] Starting component System
+[36mDEBUG[0m:    [26-11-2024 10:39:57] Starting component OpenTelemetryClient
+[36mDEBUG[0m:    [26-11-2024 10:39:57] Starting component SqliteDB
+[36mDEBUG[0m:    [26-11-2024 10:39:57] Starting component QuotaEnforcer
+[36mDEBUG[0m:    [26-11-2024 10:39:57] Starting component Posthog
+[36mDEBUG[0m:    [26-11-2024 10:39:57] Starting component SimpleRateLimitEnforcer
+[36mDEBUG[0m:    [26-11-2024 10:39:57] Starting component LocalSegmentManager
+[36mDEBUG[0m:    [26-11-2024 10:39:57] Starting component LocalExecutor
+[36mDEBUG[0m:    [26-11-2024 10:39:57] Starting component SegmentAPI
+[32mINFO[0m:     [26-11-2024 10:39:57] Started server process [[36m50[0m]
+[32mINFO[0m:     [26-11-2024 10:39:57] Waiting for application startup.
+[32mINFO[0m:     [26-11-2024 10:39:57] Application startup complete.
+[32mINFO[0m:     [26-11-2024 10:39:57] Uvicorn running on [1mhttp://localhost:8000[0m (Press CTRL+C to quit)
+[32mINFO[0m:     [26-11-2024 10:39:59] ::1:50546 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:39:59] ::1:50546 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:40:00] ::1:50562 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:40:00] ::1:50562 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:43:09] ::1:38534 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:43:09] ::1:38534 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:43:11] ::1:40410 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:43:11] ::1:40410 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:46:09] ::1:35398 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:46:09] ::1:35398 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:46:12] ::1:35412 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:46:12] ::1:35412 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:49:38] ::1:58948 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:49:38] ::1:58948 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:49:41] ::1:58952 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:49:41] ::1:58952 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:56:30] ::1:43590 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:56:30] ::1:43590 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:56:32] ::1:45792 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 10:56:32] ::1:45792 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:01:58] ::1:39092 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:01:58] ::1:39092 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:02:01] ::1:39104 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:02:01] ::1:39104 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:06:51] ::1:50650 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:06:51] ::1:50650 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:06:55] ::1:42394 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:06:55] ::1:42394 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:06:57] ::1:42398 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:06:57] ::1:42398 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:07:00] ::1:42412 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:07:00] ::1:42412 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:08:26] ::1:58646 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:08:26] ::1:58646 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:08:28] ::1:45642 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:08:28] ::1:45642 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:22] ::1:33256 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:22] ::1:33256 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:25] ::1:33262 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:25] ::1:33262 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:31] ::1:51106 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:31] ::1:51106 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:34] ::1:51114 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:34] ::1:51114 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:37] ::1:51124 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:37] ::1:51124 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:40] ::1:47996 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:13:40] ::1:47996 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:27:05] ::1:45496 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:27:05] ::1:45496 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:27:08] ::1:45512 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:27:08] ::1:45512 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:28:17] ::1:49144 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:28:17] ::1:49144 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:28:20] ::1:49154 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:28:20] ::1:49154 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:33:13] ::1:47828 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:33:13] ::1:47828 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:33:16] ::1:47830 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:33:16] ::1:47830 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:33:33] ::1:35066 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:33:33] ::1:35066 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:33:36] ::1:35078 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:33:36] ::1:35078 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:39:03] ::1:32948 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:39:03] ::1:32948 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:39:06] ::1:44684 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:39:06] ::1:44684 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:41:12] ::1:45672 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:41:12] ::1:45672 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:41:14] ::1:45680 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:41:14] ::1:45680 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:46:00] ::1:35042 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:46:00] ::1:35042 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:46:01] ::1:45712 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:46:01] ::1:45712 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:47:23] ::1:42944 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:47:23] ::1:42944 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:47:24] ::1:42954 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:47:24] ::1:42954 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:47:45] ::1:54154 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:47:45] ::1:54154 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:47:47] ::1:49794 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:47:47] ::1:49794 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:49:10] ::1:39890 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:49:10] ::1:39890 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:49:13] ::1:39892 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:49:13] ::1:39892 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:49:23] ::1:46308 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:49:23] ::1:46308 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:49:26] ::1:46314 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:49:26] ::1:46314 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:50:10] ::1:42344 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:50:10] ::1:42344 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:50:13] ::1:42356 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:50:13] ::1:42356 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:50:32] ::1:60350 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:50:32] ::1:60350 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:50:35] ::1:54436 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:50:35] ::1:54436 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:51:55] ::1:56936 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:51:55] ::1:56936 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:51:58] ::1:56942 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:51:58] ::1:56942 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:54:29] ::1:36408 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:54:29] ::1:36408 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:54:30] ::1:45484 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:54:30] ::1:45484 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:55:54] ::1:47590 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:55:54] ::1:47590 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:55:55] ::1:44352 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 11:55:55] ::1:44352 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 12:48:20] ::1:45014 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 12:48:20] ::1:45014 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 12:48:25] ::1:58384 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 12:48:25] ::1:58384 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 12:48:37] ::1:50488 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 12:48:37] ::1:50488 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 12:48:41] ::1:50490 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 12:48:41] ::1:50490 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 13:07:51] ::1:56454 - "GET /api/v1/tenants/default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 13:07:51] ::1:56454 - "GET /api/v1/databases/default_database?tenant=default_tenant HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 13:07:54] ::1:56462 - "GET /api/v1/collections/assessment?tenant=default_tenant&database=default_database HTTP/1.1" 200
+[32mINFO[0m:     [26-11-2024 13:07:54] ::1:56462 - "POST /api/v1/collections/6759e788-0a32-4e85-8d88-74e6cfc357b2/get HTTP/1.1" 200
+[33mWARNING[0m:  [04-12-2024 07:58:57] chroma_server_nofile is set to 65535, but this is less than current soft limit of 1048576. chroma_server_nofile will not be set.
+[32mINFO[0m:     [04-12-2024 07:58:58] Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+[36mDEBUG[0m:    [04-12-2024 07:58:58] Starting component System
+[36mDEBUG[0m:    [04-12-2024 07:58:58] Starting component OpenTelemetryClient
+[36mDEBUG[0m:    [04-12-2024 07:58:58] Starting component SqliteDB
+[36mDEBUG[0m:    [04-12-2024 07:58:58] Starting component QuotaEnforcer
+[36mDEBUG[0m:    [04-12-2024 07:58:58] Starting component Posthog
+[36mDEBUG[0m:    [04-12-2024 07:58:58] Starting component SimpleRateLimitEnforcer
+[36mDEBUG[0m:    [04-12-2024 07:58:58] Starting component LocalSegmentManager
+[36mDEBUG[0m:    [04-12-2024 07:58:58] Starting component LocalExecutor
+[36mDEBUG[0m:    [04-12-2024 07:58:58] Starting component SegmentAPI
+[32mINFO[0m:     [04-12-2024 07:58:58] Started server process [[36m27[0m]
+[32mINFO[0m:     [04-12-2024 07:58:58] Waiting for application startup.
+[32mINFO[0m:     [04-12-2024 07:58:58] Application startup complete.
+[32mINFO[0m:     [04-12-2024 07:58:58] Uvicorn running on [1mhttp://localhost:8000[0m (Press CTRL+C to quit)
+[33mWARNING[0m:  [04-12-2024 09:25:10] chroma_server_nofile is set to 65535, but this is less than current soft limit of 1048576. chroma_server_nofile will not be set.
+[32mINFO[0m:     [04-12-2024 09:25:10] Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+[36mDEBUG[0m:    [04-12-2024 09:25:10] Starting component System
+[36mDEBUG[0m:    [04-12-2024 09:25:10] Starting component OpenTelemetryClient
+[36mDEBUG[0m:    [04-12-2024 09:25:10] Starting component SqliteDB
+[36mDEBUG[0m:    [04-12-2024 09:25:10] Starting component QuotaEnforcer
+[36mDEBUG[0m:    [04-12-2024 09:25:10] Starting component Posthog
+[36mDEBUG[0m:    [04-12-2024 09:25:10] Starting component SimpleRateLimitEnforcer
+[36mDEBUG[0m:    [04-12-2024 09:25:10] Starting component LocalSegmentManager
+[36mDEBUG[0m:    [04-12-2024 09:25:10] Starting component LocalExecutor
+[36mDEBUG[0m:    [04-12-2024 09:25:10] Starting component SegmentAPI
+[32mINFO[0m:     [04-12-2024 09:25:10] Started server process [[36m27[0m]
+[32mINFO[0m:     [04-12-2024 09:25:10] Waiting for application startup.
+[32mINFO[0m:     [04-12-2024 09:25:10] Application startup complete.
+[32mINFO[0m:     [04-12-2024 09:25:10] Uvicorn running on [1mhttp://localhost:8000[0m (Press CTRL+C to quit)
+[33mWARNING[0m:  [21-01-2025 12:55:48] chroma_server_nofile is set to 65535, but this is less than current soft limit of 1048576. chroma_server_nofile will not be set.
+[32mINFO[0m:     [21-01-2025 12:55:49] Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+[36mDEBUG[0m:    [21-01-2025 12:55:49] Starting component System
+[36mDEBUG[0m:    [21-01-2025 12:55:49] Starting component OpenTelemetryClient
+[36mDEBUG[0m:    [21-01-2025 12:55:49] Starting component SqliteDB
+[36mDEBUG[0m:    [21-01-2025 12:55:49] Starting component QuotaEnforcer
+[36mDEBUG[0m:    [21-01-2025 12:55:49] Starting component Posthog
+[36mDEBUG[0m:    [21-01-2025 12:55:49] Starting component SimpleRateLimitEnforcer
+[36mDEBUG[0m:    [21-01-2025 12:55:49] Starting component LocalSegmentManager
+[36mDEBUG[0m:    [21-01-2025 12:55:49] Starting component LocalExecutor
+[36mDEBUG[0m:    [21-01-2025 12:55:49] Starting component SegmentAPI
+[32mINFO[0m:     [21-01-2025 12:55:49] Started server process [[36m49[0m]
+[32mINFO[0m:     [21-01-2025 12:55:49] Waiting for application startup.
+[32mINFO[0m:     [21-01-2025 12:55:49] Application startup complete.
+[32mINFO[0m:     [21-01-2025 12:55:49] Uvicorn running on [1mhttp://localhost:8000[0m (Press CTRL+C to quit)
+[33mWARNING[0m:  [21-01-2025 13:01:14] chroma_server_nofile is set to 65535, but this is less than current soft limit of 1048576. chroma_server_nofile will not be set.
+[32mINFO[0m:     [21-01-2025 13:01:14] Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+[36mDEBUG[0m:    [21-01-2025 13:01:14] Starting component System
+[36mDEBUG[0m:    [21-01-2025 13:01:14] Starting component OpenTelemetryClient
+[36mDEBUG[0m:    [21-01-2025 13:01:14] Starting component SqliteDB
+[36mDEBUG[0m:    [21-01-2025 13:01:14] Starting component QuotaEnforcer
+[36mDEBUG[0m:    [21-01-2025 13:01:14] Starting component Posthog
+[36mDEBUG[0m:    [21-01-2025 13:01:14] Starting component SimpleRateLimitEnforcer
+[36mDEBUG[0m:    [21-01-2025 13:01:14] Starting component LocalSegmentManager
+[36mDEBUG[0m:    [21-01-2025 13:01:14] Starting component LocalExecutor
+[36mDEBUG[0m:    [21-01-2025 13:01:14] Starting component SegmentAPI
+[32mINFO[0m:     [21-01-2025 13:01:15] Started server process [[36m49[0m]
+[32mINFO[0m:     [21-01-2025 13:01:15] Waiting for application startup.
+[32mINFO[0m:     [21-01-2025 13:01:15] Application startup complete.
+[32mINFO[0m:     [21-01-2025 13:01:15] Uvicorn running on [1mhttp://localhost:8000[0m (Press CTRL+C to quit)
+[33mWARNING[0m:  [22-01-2025 13:01:00] chroma_server_nofile is set to 65535, but this is less than current soft limit of 1048576. chroma_server_nofile will not be set.
+[32mINFO[0m:     [22-01-2025 13:01:00] Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+[36mDEBUG[0m:    [22-01-2025 13:01:00] Starting component System
+[36mDEBUG[0m:    [22-01-2025 13:01:00] Starting component OpenTelemetryClient
+[36mDEBUG[0m:    [22-01-2025 13:01:00] Starting component SqliteDB
+[36mDEBUG[0m:    [22-01-2025 13:01:00] Starting component QuotaEnforcer
+[36mDEBUG[0m:    [22-01-2025 13:01:00] Starting component Posthog
+[36mDEBUG[0m:    [22-01-2025 13:01:00] Starting component SimpleRateLimitEnforcer
+[36mDEBUG[0m:    [22-01-2025 13:01:00] Starting component LocalSegmentManager
+[36mDEBUG[0m:    [22-01-2025 13:01:00] Starting component LocalExecutor
+[36mDEBUG[0m:    [22-01-2025 13:01:00] Starting component SegmentAPI
+[32mINFO[0m:     [22-01-2025 13:01:00] Started server process [[36m49[0m]
+[32mINFO[0m:     [22-01-2025 13:01:01] Waiting for application startup.
+[32mINFO[0m:     [22-01-2025 13:01:01] Application startup complete.
+[32mINFO[0m:     [22-01-2025 13:01:01] Uvicorn running on [1mhttp://localhost:8000[0m (Press CTRL+C to quit)
+[33mWARNING[0m:  [23-01-2025 04:50:44] chroma_server_nofile is set to 65535, but this is less than current soft limit of 1048576. chroma_server_nofile will not be set.
+[32mINFO[0m:     [23-01-2025 04:50:46] Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+[36mDEBUG[0m:    [23-01-2025 04:50:46] Starting component System
+[36mDEBUG[0m:    [23-01-2025 04:50:46] Starting component OpenTelemetryClient
+[36mDEBUG[0m:    [23-01-2025 04:50:46] Starting component SqliteDB
+[36mDEBUG[0m:    [23-01-2025 04:50:47] Starting component QuotaEnforcer
+[36mDEBUG[0m:    [23-01-2025 04:50:47] Starting component Posthog
+[36mDEBUG[0m:    [23-01-2025 04:50:47] Starting component SimpleRateLimitEnforcer
+[36mDEBUG[0m:    [23-01-2025 04:50:47] Starting component LocalSegmentManager
+[36mDEBUG[0m:    [23-01-2025 04:50:47] Starting component LocalExecutor
+[36mDEBUG[0m:    [23-01-2025 04:50:47] Starting component SegmentAPI
+[32mINFO[0m:     [23-01-2025 04:50:48] Started server process [[36m46[0m]
+[32mINFO[0m:     [23-01-2025 04:50:48] Waiting for application startup.
+[32mINFO[0m:     [23-01-2025 04:50:48] Application startup complete.
+[32mINFO[0m:     [23-01-2025 04:50:48] Uvicorn running on [1mhttp://localhost:8000[0m (Press CTRL+C to quit)
